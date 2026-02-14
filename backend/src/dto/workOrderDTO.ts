@@ -140,14 +140,15 @@ function documentToAttachmentDTO(doc: any): IAttachmentDTO {
 }
 
 /**
- * 将 AuditLog (后端 MongoDB 模型) 转换为 IAuditLogDTO
+ * 将 AuditLog (MySQL 模型) 转换为 IAuditLogDTO
+ * MySQL 字段已与前端 IAuditLog 完全对齐: time, operator, action, comment
  */
 function auditLogToDTO(log: any): IAuditLogDTO {
     return {
         time: formatFullTime(log.time) || '',
-        operator: log.userId || 'SYSTEM',
+        operator: log.operator || 'SYSTEM',
         action: log.action,
-        comment: log.actionDescription || undefined,
+        comment: log.comment || undefined,
     };
 }
 

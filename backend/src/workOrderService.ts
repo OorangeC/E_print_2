@@ -387,3 +387,64 @@ export async function UpdateWorkOrderProcess(workId: string, process: number, no
     return { updatedCount: updated.count };
 }
 
+/**
+ * 更新工序进度
+ * 通过 work_unique 找到工程单，根据 intermedia 索引定位工序行，更新 dangQianJinDu
+ * @param workUnique   IWorkOrder.work_unique
+ * @param lineIndex    intermedia 数组索引（从 0 开始，对应 lineNo = index + 1）
+ * @param progress     目标进度值（字符串，会转为 Float 存储）
+ */
+export async function UpdateProgress(workUnique: string, lineIndex: number, progress: string) {
+    // 1. 通过 work_unique 找到工程单
+    const workOrder = await sqlDB.engineeringOrder.findUnique({
+        where: { workUnique },
+        select: { engineeringOrderId: true }
+    });
+
+    if (!workOrder) {
+        throw new Error(`工程单不存在: work_unique=${workUnique}`);
+    }
+
+    // 2. lineNo = lineIndex + 1（数据库 lineNo 从 1 开始）
+    const lineNo = lineIndex + 1;
+    const progressValue = parseFloat(progress);
+    if (isNaN(progressValue)) {
+        throw new Error(`无效的进度值: ${progress}`);
+    }
+
+    // 3. 通过联合唯一索引 [engineeringOrderId, lineNo] 精确更新
+    const updated = await sqlDB.engineeringOrderMaterialLine.update({
+        where: {
+            engineeringOrderId_lineNo: {
+                engineeringOrderId: workOrder.engineeringOrderId,
+                lineNo
+            }
+        },
+        data: {
+            dangQianJinDu: progressValue
+        }
+    });
+
+    return updated;
+}
+
+/**
+ * 添加工程单审核员信息
+ * 通过 work_unique 找到工程单，设置 work_audit 和 auditDate
+ * @param workUnique  IWorkOrder.work_unique
+ * @param workAudit   审核员名称
+ * @param auditDate   审核日期
+ */
+export async function AddWorkAuditInfo(workUnique: string, workAudit: string, auditDate: string) {
+    const updated = await sqlDB.engineeringOrder.update({
+        where: { workUnique },
+        data: {
+            workAudit,
+            auditDate
+        },
+        include: { materialLines: true, documents: true }
+    });
+
+    return workOrderToDTO(updated);
+}
+

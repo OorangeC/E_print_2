@@ -125,7 +125,7 @@ model Order {
   reviewComments String?      @map("review_comments")
 
   // ============ 系统关联 ============
-  // auditLogs was removed (moved to MongoDB)
+  auditLogs        AuditLog[]
   documents        Document[]
   reviewTasks      ReviewTask[]
   stepPlans        StepPlan[]
@@ -265,6 +265,7 @@ model EngineeringOrder {
   materialLines EngineeringOrderMaterialLine[]
   stepPlans     StepPlan[]
   documents     Document[]
+  auditLogs     AuditLog[]
 
   createdAt String? @map("created_at")
   updatedAt String? @map("updated_at")
@@ -326,7 +327,7 @@ model User {
   role         UserRole @default(OPERATOR)
   isActive     Boolean  @default(true) @map("is_active")
 
-  // auditLogs was removed (moved to MongoDB)
+  auditLogs AuditLog[]
   todos     Todo[]
 
   createdAt String? @map("created_at")
@@ -419,6 +420,36 @@ model StepPlan {
   @@index([orderNumber])
   @@index([eoId])
   @@map("step_plans")
+}
+
+// ============ 审计日志 (Audit Logs) ===========
+// 完全对齐前端 IAuditLog: { time, operator, action, comment? }
+
+model AuditLog {
+  logId      String  @id @default(uuid()) @map("log_id")
+
+  // 前端 IAuditLog 字段
+  time       String                        // 操作时间
+  operator   String                        // 业务员或审核人
+  action     String                        // 操作类型
+  comment    String? @db.Text              // 备注
+
+  // 关联：订单 或 工程单（二选一）
+  orderNumber        String?              @map("order_number")
+  order              Order?               @relation(fields: [orderNumber], references: [orderNumber], onDelete: Cascade)
+
+  engineeringOrderId String?              @map("engineering_order_id")
+  engineeringOrder   EngineeringOrder?    @relation(fields: [engineeringOrderId], references: [engineeringOrderId], onDelete: Cascade)
+
+  // 操作人关联（可选）
+  userId    String? @map("user_id")
+  user      User?   @relation(fields: [userId], references: [userId])
+
+  @@index([orderNumber])
+  @@index([engineeringOrderId])
+  @@index([userId])
+  @@index([time])
+  @@map("audit_logs")
 }
 
 // ============ 枚举 (Enums) ===========

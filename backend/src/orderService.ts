@@ -1,8 +1,8 @@
-import { sqlDB, mongoDB } from './db';
+import { sqlDB } from './db';
 import { draftOrderSchema, submitOrderSchema } from './schemas/orderSchema';
 import { orderToDTO, ordersToDTO } from './dto/orderDTO';
 import { logService, logServiceSuccess, logServiceError } from './utils/debugLogger';
-import { createWorkOrderFromOrder } from './workOrderService';
+import { AddOrderAuditLog, GetOrderAuditLogs } from './auditService';
 
 /**
  * 后端 OrderService - 处理校验、暂存与提交
@@ -126,22 +126,17 @@ async function createNewOrder(orderNumber: string, data: any, salesman: string, 
         include: { orderItems: true }
     });
 
-    // 2. 异步记录审计日志 (MongoDB)
+    // 2. 记录审计日志 (MySQL) - 通过 order_unique 查找并追加
+    const finalOrderUnique = order_unique || `${orderNumber}_V1`;
     try {
-        await mongoDB.auditLog.create({
-            data: {
-                action: isDraft ? 'SAVE_DRAFT' : 'SUBMIT',
-                actionDescription: isDraft ? '保存为草稿' : '提交至待审核状态',
-                userId: 'SYSTEM', // TODO: Replace with actual user ID when auth is ready
-                entityType: 'Order',
-                entityId: orderNumber,
-                orderNumber: orderNumber,
-                time: new Date().toISOString()
-            }
+        await AddOrderAuditLog(finalOrderUnique, {
+            time: new Date().toISOString(),
+            operator: 'SYSTEM',
+            action: isDraft ? 'SAVE_DRAFT' : 'SUBMIT',
+            comment: isDraft ? '保存为草稿' : '提交至待审核状态'
         });
     } catch (logError) {
         console.error('Failed to create audit log:', logError);
-        // 不阻断主流程
     }
 
     return newOrder;
@@ -215,18 +210,14 @@ async function updateExistingOrder(orderNumber: string, data: any, isDraft: bool
         });
     });
 
-    // 3. 异步记录审计日志 (MongoDB)
+    // 3. 记录审计日志 (MySQL) - 通过 order_unique 查找并追加
+    const resolvedUnique = order_unique || updatedOrder?.orderUnique || `${orderNumber}_V1`;
     try {
-        await mongoDB.auditLog.create({
-            data: {
-                action: isDraft ? 'UPDATE_DRAFT' : 'UPDATE_SUBMIT',
-                actionDescription: '更新订单',
-                userId: 'SYSTEM',
-                entityType: 'Order',
-                entityId: orderNumber,
-                orderNumber: orderNumber,
-                time: new Date().toISOString()
-            }
+        await AddOrderAuditLog(resolvedUnique, {
+            time: new Date().toISOString(),
+            operator: 'SYSTEM',
+            action: isDraft ? 'UPDATE_DRAFT' : 'UPDATE_SUBMIT',
+            comment: '更新订单'
         });
     } catch (logError) {
         console.error('Failed to create audit log:', logError);
@@ -244,10 +235,8 @@ export async function getOrder(orderNumber: string) {
 
     if (!order) return null;
 
-    // 获取日志
-    const logs = await mongoDB.auditLog.findMany({
-        where: { orderNumber }
-    });
+    // 获取日志 (MySQL)
+    const logs = await GetOrderAuditLogs(orderNumber);
 
     return orderToDTO(order, logs);
 }
@@ -292,10 +281,8 @@ export async function FindOrderByID(uniqueId: string) {
 
     if (!order) return null;
 
-    // Fetch AuditLogs from MongoDB
-    const logs = await mongoDB.auditLog.findMany({
-        where: { orderNumber: order.orderNumber }
-    });
+    // Fetch AuditLogs (MySQL)
+    const logs = await GetOrderAuditLogs(order.orderNumber);
 
     return orderToDTO(order, logs);
 }
@@ -356,21 +343,33 @@ export async function UpdateOrderStatus(orderUnique: string, orderStatusText: st
         include: { orderItems: true, documents: true }
     });
 
-    // ✅ 如果状态变为"通过"，自动创建对应的工程单
-    if (orderStatusText === '通过') {
-        try {
-            logService('UpdateOrderStatus', { message: '订单审核通过，开始创建工程单' });
-            const workOrder = await createWorkOrderFromOrder(updated, auditorName);
-            logServiceSuccess('UpdateOrderStatus', `已为订单 ${orderUnique} 创建工程单 ${workOrder.work_id}`);
-        } catch (error: any) {
-            logServiceError('UpdateOrderStatus', error);
-            console.error('创建工程单失败，但订单状态已更新:', error);
-            // 不抛出错误，允许订单状态更新成功，即使工程单创建失败
-        }
-    }
+    // 工程单由前端在审核通过时通过 POST /workOrders/create 创建，后端不再自动创建
 
     logServiceSuccess('UpdateOrderStatus', `已更新订单 ${orderUnique} 状态为 ${orderStatusText}，审核员: ${auditorName}`);
-    
-    // 这里简单地不写 Mongo 审计日志，后面如果需要可按订单创建时的方式补充
+
+    return orderToDTO(updated);
+}
+
+/**
+ * 添加订单审核员信息
+ * 通过 order_unique 找到订单，设置 orderstatus
+ * @param orderUnique  IOrder.order_unique
+ * @param orderstatus  目标状态（中文枚举值）
+ */
+export async function AddOrderAuditInfo(orderUnique: string, orderstatus: string) {
+    const validStatuses = ['草稿', '待审核', '通过', '驳回', '生产中', '完成', '取消'];
+    if (!validStatuses.includes(orderstatus)) {
+        throw new Error(`不支持的订单状态: ${orderstatus}`);
+    }
+
+    const updated = await sqlDB.order.update({
+        where: { orderUnique },
+        data: {
+            status: orderstatus as '草稿' | '待审核' | '通过' | '驳回' | '生产中' | '完成' | '取消',
+            updatedAt: new Date().toISOString()
+        },
+        include: { orderItems: true, documents: true }
+    });
+
     return orderToDTO(updated);
 }
