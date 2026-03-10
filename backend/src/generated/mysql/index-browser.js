@@ -385,6 +385,17 @@ exports.Prisma.StepPlanScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.AuditLogScalarFieldEnum = {
+  logId: 'logId',
+  time: 'time',
+  operator: 'operator',
+  action: 'action',
+  comment: 'comment',
+  orderNumber: 'orderNumber',
+  engineeringOrderId: 'engineeringOrderId',
+  userId: 'userId'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -611,6 +622,17 @@ exports.Prisma.StepPlanOrderByRelevanceFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
+
+exports.Prisma.AuditLogOrderByRelevanceFieldEnum = {
+  logId: 'logId',
+  time: 'time',
+  operator: 'operator',
+  action: 'action',
+  comment: 'comment',
+  orderNumber: 'orderNumber',
+  engineeringOrderId: 'engineeringOrderId',
+  userId: 'userId'
+};
 exports.OrderStatus = exports.$Enums.OrderStatus = {
   草稿: '草稿',
   待审核: '待审核',
@@ -657,7 +679,8 @@ exports.Prisma.ModelName = {
   Document: 'Document',
   ReviewTask: 'ReviewTask',
   Todo: 'Todo',
-  StepPlan: 'StepPlan'
+  StepPlan: 'StepPlan',
+  AuditLog: 'AuditLog'
 };
 
 /**

@@ -4,13 +4,16 @@ import multer = require('multer');
 import path = require('path');
 import {
     processOrderRequest, getOrder, deleteOrder,
-    FindOrdersBySales, FindOrdersByAudit, FindOrderByID, FindOrdersWithStatus, UpdateOrderStatus, findAllOrders
+    FindOrdersBySales, FindOrdersByAudit, FindOrderByID, FindOrdersWithStatus, UpdateOrderStatus, findAllOrders,
+    AddOrderAuditInfo
 } from './orderService';
 import {
     handleIncomingWorkOrder, getWorkOrder,
     FindWorkOrdersByClerk, FindWorkOrdersByAudit, FindWorkOrderByID, FindWorkOrdersWithStatus,
-    UpdateWorkOrderStatus, UpdateWorkOrderProcess
+    UpdateWorkOrderStatus, UpdateWorkOrderProcess,
+    UpdateProgress, AddWorkAuditInfo
 } from './workOrderService';
+import { AddOrderAuditLog, AddWorkAuditLog } from './auditService';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -375,6 +378,119 @@ app.post('/api/workOrders/create', upload.array('files'), async (req, res) => {
     } catch (error: any) {
         logAPIError('POST /api/workOrders/create', error);
         console.error('WorkOrder Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+// --- 审计日志 (AuditLogs) ---
+
+/**
+ * 添加订单审计日志
+ * POST /api/orders/addAuditLog
+ * Body: { order_unique: string, auditLog: { time, operator, action, comment? } }
+ */
+app.post('/api/orders/addAuditLog', async (req, res) => {
+    try {
+        const { order_unique, auditLog } = req.body;
+        if (!order_unique || !auditLog) {
+            return res.status(400).json({ error: '缺少 order_unique 或 auditLog 参数' });
+        }
+        if (!auditLog.operator || !auditLog.action) {
+            return res.status(400).json({ error: 'auditLog 缺少必填字段: operator, action' });
+        }
+        const result = await AddOrderAuditLog(order_unique, auditLog);
+        res.json(result);
+    } catch (error: any) {
+        console.error('AddOrderAuditLog Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+/**
+ * 添加工程单审计日志
+ * POST /api/workOrders/addAuditLog
+ * Body: { work_unique: string, auditLog: { time, operator, action, comment? } }
+ */
+app.post('/api/workOrders/addAuditLog', async (req, res) => {
+    try {
+        const { work_unique, auditLog } = req.body;
+        if (!work_unique || !auditLog) {
+            return res.status(400).json({ error: '缺少 work_unique 或 auditLog 参数' });
+        }
+        if (!auditLog.operator || !auditLog.action) {
+            return res.status(400).json({ error: 'auditLog 缺少必填字段: operator, action' });
+        }
+        const result = await AddWorkAuditLog(work_unique, auditLog);
+        res.json(result);
+    } catch (error: any) {
+        console.error('AddWorkAuditLog Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+// --- 订单: 添加审核员信息 ---
+
+/**
+ * 添加订单审核员信息（修改订单状态）
+ * POST /api/orders/addAuditInfo
+ * Body: { order_unique: string, orderstatus: string }
+ */
+app.post('/api/orders/addAuditInfo', async (req, res) => {
+    try {
+        const { order_unique, orderstatus } = req.body;
+        if (!order_unique || !orderstatus) {
+            return res.status(400).json({ error: '缺少 order_unique 或 orderstatus 参数' });
+        }
+        const result = await AddOrderAuditInfo(order_unique, orderstatus);
+        res.json(result);
+    } catch (error: any) {
+        console.error('AddOrderAuditInfo Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+// --- 工程单: 更新工序进度 ---
+
+/**
+ * 更新工序进度（根据 work_unique + 工序索引）
+ * POST /api/workOrders/updateProgress
+ * Body: { work_unique: string, lineIndex: number, progress: string }
+ */
+app.post('/api/workOrders/updateProgress', async (req, res) => {
+    try {
+        const { work_unique, lineIndex, progress } = req.body;
+        if (!work_unique || lineIndex === undefined || progress === undefined) {
+            return res.status(400).json({ error: '缺少 work_unique, lineIndex 或 progress 参数' });
+        }
+        const idx = Number(lineIndex);
+        if (isNaN(idx) || idx < 0) {
+            return res.status(400).json({ error: 'lineIndex 必须为非负整数' });
+        }
+        const result = await UpdateProgress(work_unique, idx, String(progress));
+        res.json(result);
+    } catch (error: any) {
+        console.error('UpdateProgress Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+// --- 工程单: 添加审核员信息 ---
+
+/**
+ * 添加工程单审核员信息
+ * POST /api/workOrders/addAuditInfo
+ * Body: { work_unique: string, work_audit: string, auditDate: string }
+ */
+app.post('/api/workOrders/addAuditInfo', async (req, res) => {
+    try {
+        const { work_unique, work_audit, auditDate } = req.body;
+        if (!work_unique || !work_audit || !auditDate) {
+            return res.status(400).json({ error: '缺少 work_unique, work_audit 或 auditDate 参数' });
+        }
+        const result = await AddWorkAuditInfo(work_unique, work_audit, auditDate);
+        res.json(result);
+    } catch (error: any) {
+        console.error('AddWorkAuditInfo Error:', error);
         res.status(400).json({ error: error.message });
     }
 });

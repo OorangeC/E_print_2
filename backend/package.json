@@ -6,10 +6,8 @@
         "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
         "start": "ts-node src/index.ts",
         "db:migrate": "prisma migrate dev",
-        "db:generate": "prisma generate --schema=./prisma/mysql.prisma && prisma generate --schema=./prisma/mongo.prisma",
-        "db:push:mysql": "prisma db push --schema=./prisma/mysql.prisma",
-        "db:push:mongo": "prisma db push --schema=./prisma/mongo.prisma",
-        "db:push": "npm run db:push:mysql && npm run db:push:mongo",
+        "db:generate": "prisma generate --schema=./prisma/mysql.prisma",
+        "db:push": "prisma db push --schema=./prisma/mysql.prisma",
         "db:studio": "prisma studio",
         "db:reset": "ts-node src/reset-database.ts"
     },

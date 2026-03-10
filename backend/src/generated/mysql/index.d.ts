@@ -63,6 +63,11 @@ export type Todo = $Result.DefaultSelection<Prisma.$TodoPayload>
  * 
  */
 export type StepPlan = $Result.DefaultSelection<Prisma.$StepPlanPayload>
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = $Result.DefaultSelection<Prisma.$AuditLogPayload>
 
 /**
  * Enums
@@ -364,6 +369,16 @@ export class PrismaClient<
     * ```
     */
   get stepPlan(): Prisma.StepPlanDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.auditLog`: Exposes CRUD operations for the **AuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AuditLogs
+    * const auditLogs = await prisma.auditLog.findMany()
+    * ```
+    */
+  get auditLog(): Prisma.AuditLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -814,7 +829,8 @@ export namespace Prisma {
     Document: 'Document',
     ReviewTask: 'ReviewTask',
     Todo: 'Todo',
-    StepPlan: 'StepPlan'
+    StepPlan: 'StepPlan',
+    AuditLog: 'AuditLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -833,7 +849,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "order" | "material" | "orderItem" | "engineeringOrder" | "engineeringOrderMaterialLine" | "user" | "document" | "reviewTask" | "todo" | "stepPlan"
+      modelProps: "order" | "material" | "orderItem" | "engineeringOrder" | "engineeringOrderMaterialLine" | "user" | "document" | "reviewTask" | "todo" | "stepPlan" | "auditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1497,6 +1513,72 @@ export namespace Prisma {
           }
         }
       }
+      AuditLog: {
+        payload: Prisma.$AuditLogPayload<ExtArgs>
+        fields: Prisma.AuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.AuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.AuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.AuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.AuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.AuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          update: {
+            args: Prisma.AuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.AuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.AuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAuditLog>
+          }
+          groupBy: {
+            args: Prisma.AuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<AuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1603,6 +1685,7 @@ export namespace Prisma {
     reviewTask?: ReviewTaskOmit
     todo?: TodoOmit
     stepPlan?: StepPlanOmit
+    auditLog?: AuditLogOmit
   }
 
   /* Types for Logging */
@@ -1685,6 +1768,7 @@ export namespace Prisma {
   export type OrderCountOutputType = {
     orderItems: number
     nextVersions: number
+    auditLogs: number
     documents: number
     reviewTasks: number
     stepPlans: number
@@ -1693,6 +1777,7 @@ export namespace Prisma {
   export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderItems?: boolean | OrderCountOutputTypeCountOrderItemsArgs
     nextVersions?: boolean | OrderCountOutputTypeCountNextVersionsArgs
+    auditLogs?: boolean | OrderCountOutputTypeCountAuditLogsArgs
     documents?: boolean | OrderCountOutputTypeCountDocumentsArgs
     reviewTasks?: boolean | OrderCountOutputTypeCountReviewTasksArgs
     stepPlans?: boolean | OrderCountOutputTypeCountStepPlansArgs
@@ -1721,6 +1806,13 @@ export namespace Prisma {
    */
   export type OrderCountOutputTypeCountNextVersionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
   }
 
   /**
@@ -1793,12 +1885,14 @@ export namespace Prisma {
     materialLines: number
     stepPlans: number
     documents: number
+    auditLogs: number
   }
 
   export type EngineeringOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     materialLines?: boolean | EngineeringOrderCountOutputTypeCountMaterialLinesArgs
     stepPlans?: boolean | EngineeringOrderCountOutputTypeCountStepPlansArgs
     documents?: boolean | EngineeringOrderCountOutputTypeCountDocumentsArgs
+    auditLogs?: boolean | EngineeringOrderCountOutputTypeCountAuditLogsArgs
   }
 
   // Custom InputTypes
@@ -1833,16 +1927,25 @@ export namespace Prisma {
     where?: DocumentWhereInput
   }
 
+  /**
+   * EngineeringOrderCountOutputType without action
+   */
+  export type EngineeringOrderCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
+  }
+
 
   /**
    * Count Type UserCountOutputType
    */
 
   export type UserCountOutputType = {
+    auditLogs: number
     todos: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
     todos?: boolean | UserCountOutputTypeCountTodosArgs
   }
 
@@ -1855,6 +1958,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the UserCountOutputType
      */
     select?: UserCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
   }
 
   /**
@@ -2726,6 +2836,7 @@ export namespace Prisma {
     orderItems?: boolean | Order$orderItemsArgs<ExtArgs>
     previousOrder?: boolean | Order$previousOrderArgs<ExtArgs>
     nextVersions?: boolean | Order$nextVersionsArgs<ExtArgs>
+    auditLogs?: boolean | Order$auditLogsArgs<ExtArgs>
     documents?: boolean | Order$documentsArgs<ExtArgs>
     reviewTasks?: boolean | Order$reviewTasksArgs<ExtArgs>
     stepPlans?: boolean | Order$stepPlansArgs<ExtArgs>
@@ -2823,6 +2934,7 @@ export namespace Prisma {
     orderItems?: boolean | Order$orderItemsArgs<ExtArgs>
     previousOrder?: boolean | Order$previousOrderArgs<ExtArgs>
     nextVersions?: boolean | Order$nextVersionsArgs<ExtArgs>
+    auditLogs?: boolean | Order$auditLogsArgs<ExtArgs>
     documents?: boolean | Order$documentsArgs<ExtArgs>
     reviewTasks?: boolean | Order$reviewTasksArgs<ExtArgs>
     stepPlans?: boolean | Order$stepPlansArgs<ExtArgs>
@@ -2835,6 +2947,7 @@ export namespace Prisma {
       orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
       previousOrder: Prisma.$OrderPayload<ExtArgs> | null
       nextVersions: Prisma.$OrderPayload<ExtArgs>[]
+      auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
       documents: Prisma.$DocumentPayload<ExtArgs>[]
       reviewTasks: Prisma.$ReviewTaskPayload<ExtArgs>[]
       stepPlans: Prisma.$StepPlanPayload<ExtArgs>[]
@@ -3264,6 +3377,7 @@ export namespace Prisma {
     orderItems<T extends Order$orderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Order$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     previousOrder<T extends Order$previousOrderArgs<ExtArgs> = {}>(args?: Subset<T, Order$previousOrderArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     nextVersions<T extends Order$nextVersionsArgs<ExtArgs> = {}>(args?: Subset<T, Order$nextVersionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    auditLogs<T extends Order$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Order$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     documents<T extends Order$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Order$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reviewTasks<T extends Order$reviewTasksArgs<ExtArgs> = {}>(args?: Subset<T, Order$reviewTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stepPlans<T extends Order$stepPlansArgs<ExtArgs> = {}>(args?: Subset<T, Order$stepPlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StepPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3784,6 +3898,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
+   * Order.auditLogs
+   */
+  export type Order$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    cursor?: AuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
   }
 
   /**
@@ -6703,6 +6841,7 @@ export namespace Prisma {
     materialLines?: boolean | EngineeringOrder$materialLinesArgs<ExtArgs>
     stepPlans?: boolean | EngineeringOrder$stepPlansArgs<ExtArgs>
     documents?: boolean | EngineeringOrder$documentsArgs<ExtArgs>
+    auditLogs?: boolean | EngineeringOrder$auditLogsArgs<ExtArgs>
     _count?: boolean | EngineeringOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["engineeringOrder"]>
 
@@ -6759,6 +6898,7 @@ export namespace Prisma {
     materialLines?: boolean | EngineeringOrder$materialLinesArgs<ExtArgs>
     stepPlans?: boolean | EngineeringOrder$stepPlansArgs<ExtArgs>
     documents?: boolean | EngineeringOrder$documentsArgs<ExtArgs>
+    auditLogs?: boolean | EngineeringOrder$auditLogsArgs<ExtArgs>
     _count?: boolean | EngineeringOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -6768,6 +6908,7 @@ export namespace Prisma {
       materialLines: Prisma.$EngineeringOrderMaterialLinePayload<ExtArgs>[]
       stepPlans: Prisma.$StepPlanPayload<ExtArgs>[]
       documents: Prisma.$DocumentPayload<ExtArgs>[]
+      auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       engineeringOrderId: string
@@ -7156,6 +7297,7 @@ export namespace Prisma {
     materialLines<T extends EngineeringOrder$materialLinesArgs<ExtArgs> = {}>(args?: Subset<T, EngineeringOrder$materialLinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EngineeringOrderMaterialLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stepPlans<T extends EngineeringOrder$stepPlansArgs<ExtArgs> = {}>(args?: Subset<T, EngineeringOrder$stepPlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StepPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     documents<T extends EngineeringOrder$documentsArgs<ExtArgs> = {}>(args?: Subset<T, EngineeringOrder$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    auditLogs<T extends EngineeringOrder$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, EngineeringOrder$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7640,6 +7782,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DocumentScalarFieldEnum | DocumentScalarFieldEnum[]
+  }
+
+  /**
+   * EngineeringOrder.auditLogs
+   */
+  export type EngineeringOrder$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    cursor?: AuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
   }
 
   /**
@@ -9102,6 +9268,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     todos?: boolean | User$todosArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -9122,6 +9289,7 @@ export namespace Prisma {
 
   export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "username" | "email" | "passwordHash" | "fullName" | "role" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     todos?: boolean | User$todosArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -9129,6 +9297,7 @@ export namespace Prisma {
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
+      auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
       todos: Prisma.$TodoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -9481,6 +9650,7 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     todos<T extends User$todosArgs<ExtArgs> = {}>(args?: Subset<T, User$todosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TodoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -9860,6 +10030,30 @@ export namespace Prisma {
      * Limit how many Users to delete.
      */
     limit?: number
+  }
+
+  /**
+   * User.auditLogs
+   */
+  export type User$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    cursor?: AuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
   }
 
   /**
@@ -13964,6 +14158,1033 @@ export namespace Prisma {
 
 
   /**
+   * Model AuditLog
+   */
+
+  export type AggregateAuditLog = {
+    _count: AuditLogCountAggregateOutputType | null
+    _min: AuditLogMinAggregateOutputType | null
+    _max: AuditLogMaxAggregateOutputType | null
+  }
+
+  export type AuditLogMinAggregateOutputType = {
+    logId: string | null
+    time: string | null
+    operator: string | null
+    action: string | null
+    comment: string | null
+    orderNumber: string | null
+    engineeringOrderId: string | null
+    userId: string | null
+  }
+
+  export type AuditLogMaxAggregateOutputType = {
+    logId: string | null
+    time: string | null
+    operator: string | null
+    action: string | null
+    comment: string | null
+    orderNumber: string | null
+    engineeringOrderId: string | null
+    userId: string | null
+  }
+
+  export type AuditLogCountAggregateOutputType = {
+    logId: number
+    time: number
+    operator: number
+    action: number
+    comment: number
+    orderNumber: number
+    engineeringOrderId: number
+    userId: number
+    _all: number
+  }
+
+
+  export type AuditLogMinAggregateInputType = {
+    logId?: true
+    time?: true
+    operator?: true
+    action?: true
+    comment?: true
+    orderNumber?: true
+    engineeringOrderId?: true
+    userId?: true
+  }
+
+  export type AuditLogMaxAggregateInputType = {
+    logId?: true
+    time?: true
+    operator?: true
+    action?: true
+    comment?: true
+    orderNumber?: true
+    engineeringOrderId?: true
+    userId?: true
+  }
+
+  export type AuditLogCountAggregateInputType = {
+    logId?: true
+    time?: true
+    operator?: true
+    action?: true
+    comment?: true
+    orderNumber?: true
+    engineeringOrderId?: true
+    userId?: true
+    _all?: true
+  }
+
+  export type AuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditLog to aggregate.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AuditLogs
+    **/
+    _count?: true | AuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AuditLogMaxAggregateInputType
+  }
+
+  export type GetAuditLogAggregateType<T extends AuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAuditLog[P]>
+      : GetScalarType<T[P], AggregateAuditLog[P]>
+  }
+
+
+
+
+  export type AuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithAggregationInput | AuditLogOrderByWithAggregationInput[]
+    by: AuditLogScalarFieldEnum[] | AuditLogScalarFieldEnum
+    having?: AuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AuditLogCountAggregateInputType | true
+    _min?: AuditLogMinAggregateInputType
+    _max?: AuditLogMaxAggregateInputType
+  }
+
+  export type AuditLogGroupByOutputType = {
+    logId: string
+    time: string
+    operator: string
+    action: string
+    comment: string | null
+    orderNumber: string | null
+    engineeringOrderId: string | null
+    userId: string | null
+    _count: AuditLogCountAggregateOutputType | null
+    _min: AuditLogMinAggregateOutputType | null
+    _max: AuditLogMaxAggregateOutputType | null
+  }
+
+  type GetAuditLogGroupByPayload<T extends AuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], AuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    logId?: boolean
+    time?: boolean
+    operator?: boolean
+    action?: boolean
+    comment?: boolean
+    orderNumber?: boolean
+    engineeringOrderId?: boolean
+    userId?: boolean
+    order?: boolean | AuditLog$orderArgs<ExtArgs>
+    engineeringOrder?: boolean | AuditLog$engineeringOrderArgs<ExtArgs>
+    user?: boolean | AuditLog$userArgs<ExtArgs>
+  }, ExtArgs["result"]["auditLog"]>
+
+
+
+  export type AuditLogSelectScalar = {
+    logId?: boolean
+    time?: boolean
+    operator?: boolean
+    action?: boolean
+    comment?: boolean
+    orderNumber?: boolean
+    engineeringOrderId?: boolean
+    userId?: boolean
+  }
+
+  export type AuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"logId" | "time" | "operator" | "action" | "comment" | "orderNumber" | "engineeringOrderId" | "userId", ExtArgs["result"]["auditLog"]>
+  export type AuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | AuditLog$orderArgs<ExtArgs>
+    engineeringOrder?: boolean | AuditLog$engineeringOrderArgs<ExtArgs>
+    user?: boolean | AuditLog$userArgs<ExtArgs>
+  }
+
+  export type $AuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AuditLog"
+    objects: {
+      order: Prisma.$OrderPayload<ExtArgs> | null
+      engineeringOrder: Prisma.$EngineeringOrderPayload<ExtArgs> | null
+      user: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      logId: string
+      time: string
+      operator: string
+      action: string
+      comment: string | null
+      orderNumber: string | null
+      engineeringOrderId: string | null
+      userId: string | null
+    }, ExtArgs["result"]["auditLog"]>
+    composites: {}
+  }
+
+  type AuditLogGetPayload<S extends boolean | null | undefined | AuditLogDefaultArgs> = $Result.GetResult<Prisma.$AuditLogPayload, S>
+
+  type AuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AuditLogCountAggregateInputType | true
+    }
+
+  export interface AuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuditLog'], meta: { name: 'AuditLog' } }
+    /**
+     * Find zero or one AuditLog that matches the filter.
+     * @param {AuditLogFindUniqueArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AuditLogFindUniqueArgs>(args: SelectSubset<T, AuditLogFindUniqueArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AuditLogFindUniqueOrThrowArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, AuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindFirstArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AuditLogFindFirstArgs>(args?: SelectSubset<T, AuditLogFindFirstArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindFirstOrThrowArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, AuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AuditLogs
+     * const auditLogs = await prisma.auditLog.findMany()
+     * 
+     * // Get first 10 AuditLogs
+     * const auditLogs = await prisma.auditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `logId`
+     * const auditLogWithLogIdOnly = await prisma.auditLog.findMany({ select: { logId: true } })
+     * 
+     */
+    findMany<T extends AuditLogFindManyArgs>(args?: SelectSubset<T, AuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AuditLog.
+     * @param {AuditLogCreateArgs} args - Arguments to create a AuditLog.
+     * @example
+     * // Create one AuditLog
+     * const AuditLog = await prisma.auditLog.create({
+     *   data: {
+     *     // ... data to create a AuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends AuditLogCreateArgs>(args: SelectSubset<T, AuditLogCreateArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AuditLogs.
+     * @param {AuditLogCreateManyArgs} args - Arguments to create many AuditLogs.
+     * @example
+     * // Create many AuditLogs
+     * const auditLog = await prisma.auditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AuditLogCreateManyArgs>(args?: SelectSubset<T, AuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a AuditLog.
+     * @param {AuditLogDeleteArgs} args - Arguments to delete one AuditLog.
+     * @example
+     * // Delete one AuditLog
+     * const AuditLog = await prisma.auditLog.delete({
+     *   where: {
+     *     // ... filter to delete one AuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AuditLogDeleteArgs>(args: SelectSubset<T, AuditLogDeleteArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AuditLog.
+     * @param {AuditLogUpdateArgs} args - Arguments to update one AuditLog.
+     * @example
+     * // Update one AuditLog
+     * const auditLog = await prisma.auditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AuditLogUpdateArgs>(args: SelectSubset<T, AuditLogUpdateArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AuditLogs.
+     * @param {AuditLogDeleteManyArgs} args - Arguments to filter AuditLogs to delete.
+     * @example
+     * // Delete a few AuditLogs
+     * const { count } = await prisma.auditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AuditLogDeleteManyArgs>(args?: SelectSubset<T, AuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AuditLogs
+     * const auditLog = await prisma.auditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AuditLogUpdateManyArgs>(args: SelectSubset<T, AuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AuditLog.
+     * @param {AuditLogUpsertArgs} args - Arguments to update or create a AuditLog.
+     * @example
+     * // Update or create a AuditLog
+     * const auditLog = await prisma.auditLog.upsert({
+     *   create: {
+     *     // ... data to create a AuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AuditLogUpsertArgs>(args: SelectSubset<T, AuditLogUpsertArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogCountArgs} args - Arguments to filter AuditLogs to count.
+     * @example
+     * // Count the number of AuditLogs
+     * const count = await prisma.auditLog.count({
+     *   where: {
+     *     // ... the filter for the AuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AuditLogCountArgs>(
+      args?: Subset<T, AuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AuditLogAggregateArgs>(args: Subset<T, AuditLogAggregateArgs>): Prisma.PrismaPromise<GetAuditLogAggregateType<T>>
+
+    /**
+     * Group by AuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: AuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AuditLog model
+   */
+  readonly fields: AuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends AuditLog$orderArgs<ExtArgs> = {}>(args?: Subset<T, AuditLog$orderArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    engineeringOrder<T extends AuditLog$engineeringOrderArgs<ExtArgs> = {}>(args?: Subset<T, AuditLog$engineeringOrderArgs<ExtArgs>>): Prisma__EngineeringOrderClient<$Result.GetResult<Prisma.$EngineeringOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    user<T extends AuditLog$userArgs<ExtArgs> = {}>(args?: Subset<T, AuditLog$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AuditLog model
+   */
+  interface AuditLogFieldRefs {
+    readonly logId: FieldRef<"AuditLog", 'String'>
+    readonly time: FieldRef<"AuditLog", 'String'>
+    readonly operator: FieldRef<"AuditLog", 'String'>
+    readonly action: FieldRef<"AuditLog", 'String'>
+    readonly comment: FieldRef<"AuditLog", 'String'>
+    readonly orderNumber: FieldRef<"AuditLog", 'String'>
+    readonly engineeringOrderId: FieldRef<"AuditLog", 'String'>
+    readonly userId: FieldRef<"AuditLog", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AuditLog findUnique
+   */
+  export type AuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog findUniqueOrThrow
+   */
+  export type AuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog findFirst
+   */
+  export type AuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditLogs.
+     */
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog findFirstOrThrow
+   */
+  export type AuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditLogs.
+     */
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog findMany
+   */
+  export type AuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLogs to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog create
+   */
+  export type AuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AuditLog.
+     */
+    data: XOR<AuditLogCreateInput, AuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * AuditLog createMany
+   */
+  export type AuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AuditLogs.
+     */
+    data: AuditLogCreateManyInput | AuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuditLog update
+   */
+  export type AuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AuditLog.
+     */
+    data: XOR<AuditLogUpdateInput, AuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which AuditLog to update.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog updateMany
+   */
+  export type AuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AuditLogs.
+     */
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AuditLogs to update
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuditLog upsert
+   */
+  export type AuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AuditLog to update in case it exists.
+     */
+    where: AuditLogWhereUniqueInput
+    /**
+     * In case the AuditLog found by the `where` argument doesn't exist, create a new AuditLog with this data.
+     */
+    create: XOR<AuditLogCreateInput, AuditLogUncheckedCreateInput>
+    /**
+     * In case the AuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AuditLogUpdateInput, AuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * AuditLog delete
+   */
+  export type AuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which AuditLog to delete.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog deleteMany
+   */
+  export type AuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditLogs to delete
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuditLog.order
+   */
+  export type AuditLog$orderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Order
+     */
+    select?: OrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Order
+     */
+    omit?: OrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderInclude<ExtArgs> | null
+    where?: OrderWhereInput
+  }
+
+  /**
+   * AuditLog.engineeringOrder
+   */
+  export type AuditLog$engineeringOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EngineeringOrder
+     */
+    select?: EngineeringOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EngineeringOrder
+     */
+    omit?: EngineeringOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EngineeringOrderInclude<ExtArgs> | null
+    where?: EngineeringOrderWhereInput
+  }
+
+  /**
+   * AuditLog.user
+   */
+  export type AuditLog$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * AuditLog without action
+   */
+  export type AuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -14271,6 +15492,20 @@ export namespace Prisma {
   export type StepPlanScalarFieldEnum = (typeof StepPlanScalarFieldEnum)[keyof typeof StepPlanScalarFieldEnum]
 
 
+  export const AuditLogScalarFieldEnum: {
+    logId: 'logId',
+    time: 'time',
+    operator: 'operator',
+    action: 'action',
+    comment: 'comment',
+    orderNumber: 'orderNumber',
+    engineeringOrderId: 'engineeringOrderId',
+    userId: 'userId'
+  };
+
+  export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -14534,6 +15769,20 @@ export namespace Prisma {
   export type StepPlanOrderByRelevanceFieldEnum = (typeof StepPlanOrderByRelevanceFieldEnum)[keyof typeof StepPlanOrderByRelevanceFieldEnum]
 
 
+  export const AuditLogOrderByRelevanceFieldEnum: {
+    logId: 'logId',
+    time: 'time',
+    operator: 'operator',
+    action: 'action',
+    comment: 'comment',
+    orderNumber: 'orderNumber',
+    engineeringOrderId: 'engineeringOrderId',
+    userId: 'userId'
+  };
+
+  export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
+
+
   /**
    * Field references
    */
@@ -14686,6 +15935,7 @@ export namespace Prisma {
     orderItems?: OrderItemListRelationFilter
     previousOrder?: XOR<OrderNullableScalarRelationFilter, OrderWhereInput> | null
     nextVersions?: OrderListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
     documents?: DocumentListRelationFilter
     reviewTasks?: ReviewTaskListRelationFilter
     stepPlans?: StepPlanListRelationFilter
@@ -14776,6 +16026,7 @@ export namespace Prisma {
     orderItems?: OrderItemOrderByRelationAggregateInput
     previousOrder?: OrderOrderByWithRelationInput
     nextVersions?: OrderOrderByRelationAggregateInput
+    auditLogs?: AuditLogOrderByRelationAggregateInput
     documents?: DocumentOrderByRelationAggregateInput
     reviewTasks?: ReviewTaskOrderByRelationAggregateInput
     stepPlans?: StepPlanOrderByRelationAggregateInput
@@ -14870,6 +16121,7 @@ export namespace Prisma {
     orderItems?: OrderItemListRelationFilter
     previousOrder?: XOR<OrderNullableScalarRelationFilter, OrderWhereInput> | null
     nextVersions?: OrderListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
     documents?: DocumentListRelationFilter
     reviewTasks?: ReviewTaskListRelationFilter
     stepPlans?: StepPlanListRelationFilter
@@ -15353,6 +16605,7 @@ export namespace Prisma {
     materialLines?: EngineeringOrderMaterialLineListRelationFilter
     stepPlans?: StepPlanListRelationFilter
     documents?: DocumentListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
   }
 
   export type EngineeringOrderOrderByWithRelationInput = {
@@ -15402,6 +16655,7 @@ export namespace Prisma {
     materialLines?: EngineeringOrderMaterialLineOrderByRelationAggregateInput
     stepPlans?: StepPlanOrderByRelationAggregateInput
     documents?: DocumentOrderByRelationAggregateInput
+    auditLogs?: AuditLogOrderByRelationAggregateInput
     _relevance?: EngineeringOrderOrderByRelevanceInput
   }
 
@@ -15455,6 +16709,7 @@ export namespace Prisma {
     materialLines?: EngineeringOrderMaterialLineListRelationFilter
     stepPlans?: StepPlanListRelationFilter
     documents?: DocumentListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
   }, "engineeringOrderId" | "workUnique">
 
   export type EngineeringOrderOrderByWithAggregationInput = {
@@ -15737,6 +16992,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"User"> | boolean
     createdAt?: StringNullableFilter<"User"> | string | null
     updatedAt?: StringNullableFilter<"User"> | string | null
+    auditLogs?: AuditLogListRelationFilter
     todos?: TodoListRelationFilter
   }
 
@@ -15750,6 +17006,7 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrderInput | SortOrder
+    auditLogs?: AuditLogOrderByRelationAggregateInput
     todos?: TodoOrderByRelationAggregateInput
     _relevance?: UserOrderByRelevanceInput
   }
@@ -15767,6 +17024,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"User"> | boolean
     createdAt?: StringNullableFilter<"User"> | string | null
     updatedAt?: StringNullableFilter<"User"> | string | null
+    auditLogs?: AuditLogListRelationFilter
     todos?: TodoListRelationFilter
   }, "userId" | "username" | "email">
 
@@ -16129,6 +17387,83 @@ export namespace Prisma {
     updatedAt?: StringNullableWithAggregatesFilter<"StepPlan"> | string | null
   }
 
+  export type AuditLogWhereInput = {
+    AND?: AuditLogWhereInput | AuditLogWhereInput[]
+    OR?: AuditLogWhereInput[]
+    NOT?: AuditLogWhereInput | AuditLogWhereInput[]
+    logId?: StringFilter<"AuditLog"> | string
+    time?: StringFilter<"AuditLog"> | string
+    operator?: StringFilter<"AuditLog"> | string
+    action?: StringFilter<"AuditLog"> | string
+    comment?: StringNullableFilter<"AuditLog"> | string | null
+    orderNumber?: StringNullableFilter<"AuditLog"> | string | null
+    engineeringOrderId?: StringNullableFilter<"AuditLog"> | string | null
+    userId?: StringNullableFilter<"AuditLog"> | string | null
+    order?: XOR<OrderNullableScalarRelationFilter, OrderWhereInput> | null
+    engineeringOrder?: XOR<EngineeringOrderNullableScalarRelationFilter, EngineeringOrderWhereInput> | null
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type AuditLogOrderByWithRelationInput = {
+    logId?: SortOrder
+    time?: SortOrder
+    operator?: SortOrder
+    action?: SortOrder
+    comment?: SortOrderInput | SortOrder
+    orderNumber?: SortOrderInput | SortOrder
+    engineeringOrderId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
+    order?: OrderOrderByWithRelationInput
+    engineeringOrder?: EngineeringOrderOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+    _relevance?: AuditLogOrderByRelevanceInput
+  }
+
+  export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
+    logId?: string
+    AND?: AuditLogWhereInput | AuditLogWhereInput[]
+    OR?: AuditLogWhereInput[]
+    NOT?: AuditLogWhereInput | AuditLogWhereInput[]
+    time?: StringFilter<"AuditLog"> | string
+    operator?: StringFilter<"AuditLog"> | string
+    action?: StringFilter<"AuditLog"> | string
+    comment?: StringNullableFilter<"AuditLog"> | string | null
+    orderNumber?: StringNullableFilter<"AuditLog"> | string | null
+    engineeringOrderId?: StringNullableFilter<"AuditLog"> | string | null
+    userId?: StringNullableFilter<"AuditLog"> | string | null
+    order?: XOR<OrderNullableScalarRelationFilter, OrderWhereInput> | null
+    engineeringOrder?: XOR<EngineeringOrderNullableScalarRelationFilter, EngineeringOrderWhereInput> | null
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "logId">
+
+  export type AuditLogOrderByWithAggregationInput = {
+    logId?: SortOrder
+    time?: SortOrder
+    operator?: SortOrder
+    action?: SortOrder
+    comment?: SortOrderInput | SortOrder
+    orderNumber?: SortOrderInput | SortOrder
+    engineeringOrderId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
+    _count?: AuditLogCountOrderByAggregateInput
+    _max?: AuditLogMaxOrderByAggregateInput
+    _min?: AuditLogMinOrderByAggregateInput
+  }
+
+  export type AuditLogScalarWhereWithAggregatesInput = {
+    AND?: AuditLogScalarWhereWithAggregatesInput | AuditLogScalarWhereWithAggregatesInput[]
+    OR?: AuditLogScalarWhereWithAggregatesInput[]
+    NOT?: AuditLogScalarWhereWithAggregatesInput | AuditLogScalarWhereWithAggregatesInput[]
+    logId?: StringWithAggregatesFilter<"AuditLog"> | string
+    time?: StringWithAggregatesFilter<"AuditLog"> | string
+    operator?: StringWithAggregatesFilter<"AuditLog"> | string
+    action?: StringWithAggregatesFilter<"AuditLog"> | string
+    comment?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    orderNumber?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    engineeringOrderId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    userId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  }
+
   export type OrderCreateInput = {
     orderNumber: string
     waixiaoFlag?: boolean | null
@@ -16213,6 +17548,7 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutOrderInput
     previousOrder?: OrderCreateNestedOneWithoutNextVersionsInput
     nextVersions?: OrderCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrderInput
     documents?: DocumentCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutOrderInput
@@ -16302,6 +17638,7 @@ export namespace Prisma {
     updatedAt?: string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     nextVersions?: OrderUncheckedCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskUncheckedCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutOrderInput
@@ -16391,6 +17728,7 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutOrderNestedInput
     previousOrder?: OrderUpdateOneWithoutNextVersionsNestedInput
     nextVersions?: OrderUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrderNestedInput
     documents?: DocumentUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutOrderNestedInput
@@ -16480,6 +17818,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     nextVersions?: OrderUncheckedUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUncheckedUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutOrderNestedInput
@@ -17083,6 +18422,7 @@ export namespace Prisma {
     materialLines?: EngineeringOrderMaterialLineCreateNestedManyWithoutEngineeringOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutEngineeringOrderInput
     documents?: DocumentCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderUncheckedCreateInput = {
@@ -17132,6 +18472,7 @@ export namespace Prisma {
     materialLines?: EngineeringOrderMaterialLineUncheckedCreateNestedManyWithoutEngineeringOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutEngineeringOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderUpdateInput = {
@@ -17181,6 +18522,7 @@ export namespace Prisma {
     materialLines?: EngineeringOrderMaterialLineUpdateManyWithoutEngineeringOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutEngineeringOrderNestedInput
     documents?: DocumentUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutEngineeringOrderNestedInput
   }
 
   export type EngineeringOrderUncheckedUpdateInput = {
@@ -17230,6 +18572,7 @@ export namespace Prisma {
     materialLines?: EngineeringOrderMaterialLineUncheckedUpdateManyWithoutEngineeringOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutEngineeringOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutEngineeringOrderNestedInput
   }
 
   export type EngineeringOrderCreateManyInput = {
@@ -17581,6 +18924,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: string | null
     updatedAt?: string | null
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     todos?: TodoCreateNestedManyWithoutUserInput
   }
 
@@ -17594,6 +18938,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: string | null
     updatedAt?: string | null
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     todos?: TodoUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -17607,6 +18952,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     todos?: TodoUpdateManyWithoutUserNestedInput
   }
 
@@ -17620,6 +18966,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     todos?: TodoUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -18010,6 +19357,80 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type AuditLogCreateInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    order?: OrderCreateNestedOneWithoutAuditLogsInput
+    engineeringOrder?: EngineeringOrderCreateNestedOneWithoutAuditLogsInput
+    user?: UserCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AuditLogUncheckedCreateInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    orderNumber?: string | null
+    engineeringOrderId?: string | null
+    userId?: string | null
+  }
+
+  export type AuditLogUpdateInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: OrderUpdateOneWithoutAuditLogsNestedInput
+    engineeringOrder?: EngineeringOrderUpdateOneWithoutAuditLogsNestedInput
+    user?: UserUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AuditLogUncheckedUpdateInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    engineeringOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AuditLogCreateManyInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    orderNumber?: string | null
+    engineeringOrderId?: string | null
+    userId?: string | null
+  }
+
+  export type AuditLogUpdateManyMutationInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AuditLogUncheckedUpdateManyInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    engineeringOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -18107,6 +19528,12 @@ export namespace Prisma {
     none?: OrderWhereInput
   }
 
+  export type AuditLogListRelationFilter = {
+    every?: AuditLogWhereInput
+    some?: AuditLogWhereInput
+    none?: AuditLogWhereInput
+  }
+
   export type DocumentListRelationFilter = {
     every?: DocumentWhereInput
     some?: DocumentWhereInput
@@ -18135,6 +19562,10 @@ export namespace Prisma {
   }
 
   export type OrderOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AuditLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -19323,6 +20754,50 @@ export namespace Prisma {
     sequence?: SortOrder
   }
 
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
+  }
+
+  export type AuditLogOrderByRelevanceInput = {
+    fields: AuditLogOrderByRelevanceFieldEnum | AuditLogOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type AuditLogCountOrderByAggregateInput = {
+    logId?: SortOrder
+    time?: SortOrder
+    operator?: SortOrder
+    action?: SortOrder
+    comment?: SortOrder
+    orderNumber?: SortOrder
+    engineeringOrderId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type AuditLogMaxOrderByAggregateInput = {
+    logId?: SortOrder
+    time?: SortOrder
+    operator?: SortOrder
+    action?: SortOrder
+    comment?: SortOrder
+    orderNumber?: SortOrder
+    engineeringOrderId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type AuditLogMinOrderByAggregateInput = {
+    logId?: SortOrder
+    time?: SortOrder
+    operator?: SortOrder
+    action?: SortOrder
+    comment?: SortOrder
+    orderNumber?: SortOrder
+    engineeringOrderId?: SortOrder
+    userId?: SortOrder
+  }
+
   export type OrderItemCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
@@ -19341,6 +20816,13 @@ export namespace Prisma {
     connectOrCreate?: OrderCreateOrConnectWithoutPreviousOrderInput | OrderCreateOrConnectWithoutPreviousOrderInput[]
     createMany?: OrderCreateManyPreviousOrderInputEnvelope
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type AuditLogCreateNestedManyWithoutOrderInput = {
+    create?: XOR<AuditLogCreateWithoutOrderInput, AuditLogUncheckedCreateWithoutOrderInput> | AuditLogCreateWithoutOrderInput[] | AuditLogUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutOrderInput | AuditLogCreateOrConnectWithoutOrderInput[]
+    createMany?: AuditLogCreateManyOrderInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
   }
 
   export type DocumentCreateNestedManyWithoutOrderInput = {
@@ -19376,6 +20858,13 @@ export namespace Prisma {
     connectOrCreate?: OrderCreateOrConnectWithoutPreviousOrderInput | OrderCreateOrConnectWithoutPreviousOrderInput[]
     createMany?: OrderCreateManyPreviousOrderInputEnvelope
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type AuditLogUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<AuditLogCreateWithoutOrderInput, AuditLogUncheckedCreateWithoutOrderInput> | AuditLogCreateWithoutOrderInput[] | AuditLogUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutOrderInput | AuditLogCreateOrConnectWithoutOrderInput[]
+    createMany?: AuditLogCreateManyOrderInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
   }
 
   export type DocumentUncheckedCreateNestedManyWithoutOrderInput = {
@@ -19481,6 +20970,20 @@ export namespace Prisma {
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
+  export type AuditLogUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<AuditLogCreateWithoutOrderInput, AuditLogUncheckedCreateWithoutOrderInput> | AuditLogCreateWithoutOrderInput[] | AuditLogUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutOrderInput | AuditLogCreateOrConnectWithoutOrderInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutOrderInput | AuditLogUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: AuditLogCreateManyOrderInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutOrderInput | AuditLogUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutOrderInput | AuditLogUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+  }
+
   export type DocumentUpdateManyWithoutOrderNestedInput = {
     create?: XOR<DocumentCreateWithoutOrderInput, DocumentUncheckedCreateWithoutOrderInput> | DocumentCreateWithoutOrderInput[] | DocumentUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: DocumentCreateOrConnectWithoutOrderInput | DocumentCreateOrConnectWithoutOrderInput[]
@@ -19549,6 +21052,20 @@ export namespace Prisma {
     update?: OrderUpdateWithWhereUniqueWithoutPreviousOrderInput | OrderUpdateWithWhereUniqueWithoutPreviousOrderInput[]
     updateMany?: OrderUpdateManyWithWhereWithoutPreviousOrderInput | OrderUpdateManyWithWhereWithoutPreviousOrderInput[]
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<AuditLogCreateWithoutOrderInput, AuditLogUncheckedCreateWithoutOrderInput> | AuditLogCreateWithoutOrderInput[] | AuditLogUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutOrderInput | AuditLogCreateOrConnectWithoutOrderInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutOrderInput | AuditLogUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: AuditLogCreateManyOrderInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutOrderInput | AuditLogUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutOrderInput | AuditLogUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
   }
 
   export type DocumentUncheckedUpdateManyWithoutOrderNestedInput = {
@@ -19728,6 +21245,13 @@ export namespace Prisma {
     connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
   }
 
+  export type AuditLogCreateNestedManyWithoutEngineeringOrderInput = {
+    create?: XOR<AuditLogCreateWithoutEngineeringOrderInput, AuditLogUncheckedCreateWithoutEngineeringOrderInput> | AuditLogCreateWithoutEngineeringOrderInput[] | AuditLogUncheckedCreateWithoutEngineeringOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutEngineeringOrderInput | AuditLogCreateOrConnectWithoutEngineeringOrderInput[]
+    createMany?: AuditLogCreateManyEngineeringOrderInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+  }
+
   export type EngineeringOrderMaterialLineUncheckedCreateNestedManyWithoutEngineeringOrderInput = {
     create?: XOR<EngineeringOrderMaterialLineCreateWithoutEngineeringOrderInput, EngineeringOrderMaterialLineUncheckedCreateWithoutEngineeringOrderInput> | EngineeringOrderMaterialLineCreateWithoutEngineeringOrderInput[] | EngineeringOrderMaterialLineUncheckedCreateWithoutEngineeringOrderInput[]
     connectOrCreate?: EngineeringOrderMaterialLineCreateOrConnectWithoutEngineeringOrderInput | EngineeringOrderMaterialLineCreateOrConnectWithoutEngineeringOrderInput[]
@@ -19747,6 +21271,13 @@ export namespace Prisma {
     connectOrCreate?: DocumentCreateOrConnectWithoutEngineeringOrderInput | DocumentCreateOrConnectWithoutEngineeringOrderInput[]
     createMany?: DocumentCreateManyEngineeringOrderInputEnvelope
     connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  }
+
+  export type AuditLogUncheckedCreateNestedManyWithoutEngineeringOrderInput = {
+    create?: XOR<AuditLogCreateWithoutEngineeringOrderInput, AuditLogUncheckedCreateWithoutEngineeringOrderInput> | AuditLogCreateWithoutEngineeringOrderInput[] | AuditLogUncheckedCreateWithoutEngineeringOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutEngineeringOrderInput | AuditLogCreateOrConnectWithoutEngineeringOrderInput[]
+    createMany?: AuditLogCreateManyEngineeringOrderInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
   }
 
   export type EnumReviewResultFieldUpdateOperationsInput = {
@@ -19795,6 +21326,20 @@ export namespace Prisma {
     deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
   }
 
+  export type AuditLogUpdateManyWithoutEngineeringOrderNestedInput = {
+    create?: XOR<AuditLogCreateWithoutEngineeringOrderInput, AuditLogUncheckedCreateWithoutEngineeringOrderInput> | AuditLogCreateWithoutEngineeringOrderInput[] | AuditLogUncheckedCreateWithoutEngineeringOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutEngineeringOrderInput | AuditLogCreateOrConnectWithoutEngineeringOrderInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutEngineeringOrderInput | AuditLogUpsertWithWhereUniqueWithoutEngineeringOrderInput[]
+    createMany?: AuditLogCreateManyEngineeringOrderInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutEngineeringOrderInput | AuditLogUpdateWithWhereUniqueWithoutEngineeringOrderInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutEngineeringOrderInput | AuditLogUpdateManyWithWhereWithoutEngineeringOrderInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+  }
+
   export type EngineeringOrderMaterialLineUncheckedUpdateManyWithoutEngineeringOrderNestedInput = {
     create?: XOR<EngineeringOrderMaterialLineCreateWithoutEngineeringOrderInput, EngineeringOrderMaterialLineUncheckedCreateWithoutEngineeringOrderInput> | EngineeringOrderMaterialLineCreateWithoutEngineeringOrderInput[] | EngineeringOrderMaterialLineUncheckedCreateWithoutEngineeringOrderInput[]
     connectOrCreate?: EngineeringOrderMaterialLineCreateOrConnectWithoutEngineeringOrderInput | EngineeringOrderMaterialLineCreateOrConnectWithoutEngineeringOrderInput[]
@@ -19837,6 +21382,20 @@ export namespace Prisma {
     deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
   }
 
+  export type AuditLogUncheckedUpdateManyWithoutEngineeringOrderNestedInput = {
+    create?: XOR<AuditLogCreateWithoutEngineeringOrderInput, AuditLogUncheckedCreateWithoutEngineeringOrderInput> | AuditLogCreateWithoutEngineeringOrderInput[] | AuditLogUncheckedCreateWithoutEngineeringOrderInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutEngineeringOrderInput | AuditLogCreateOrConnectWithoutEngineeringOrderInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutEngineeringOrderInput | AuditLogUpsertWithWhereUniqueWithoutEngineeringOrderInput[]
+    createMany?: AuditLogCreateManyEngineeringOrderInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutEngineeringOrderInput | AuditLogUpdateWithWhereUniqueWithoutEngineeringOrderInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutEngineeringOrderInput | AuditLogUpdateManyWithWhereWithoutEngineeringOrderInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+  }
+
   export type EngineeringOrderCreateNestedOneWithoutMaterialLinesInput = {
     create?: XOR<EngineeringOrderCreateWithoutMaterialLinesInput, EngineeringOrderUncheckedCreateWithoutMaterialLinesInput>
     connectOrCreate?: EngineeringOrderCreateOrConnectWithoutMaterialLinesInput
@@ -19867,11 +21426,25 @@ export namespace Prisma {
     update?: XOR<XOR<MaterialUpdateToOneWithWhereWithoutEngineeringLinesInput, MaterialUpdateWithoutEngineeringLinesInput>, MaterialUncheckedUpdateWithoutEngineeringLinesInput>
   }
 
+  export type AuditLogCreateNestedManyWithoutUserInput = {
+    create?: XOR<AuditLogCreateWithoutUserInput, AuditLogUncheckedCreateWithoutUserInput> | AuditLogCreateWithoutUserInput[] | AuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutUserInput | AuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: AuditLogCreateManyUserInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+  }
+
   export type TodoCreateNestedManyWithoutUserInput = {
     create?: XOR<TodoCreateWithoutUserInput, TodoUncheckedCreateWithoutUserInput> | TodoCreateWithoutUserInput[] | TodoUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TodoCreateOrConnectWithoutUserInput | TodoCreateOrConnectWithoutUserInput[]
     createMany?: TodoCreateManyUserInputEnvelope
     connect?: TodoWhereUniqueInput | TodoWhereUniqueInput[]
+  }
+
+  export type AuditLogUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AuditLogCreateWithoutUserInput, AuditLogUncheckedCreateWithoutUserInput> | AuditLogCreateWithoutUserInput[] | AuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutUserInput | AuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: AuditLogCreateManyUserInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
   }
 
   export type TodoUncheckedCreateNestedManyWithoutUserInput = {
@@ -19883,6 +21456,20 @@ export namespace Prisma {
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
     set?: $Enums.UserRole
+  }
+
+  export type AuditLogUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AuditLogCreateWithoutUserInput, AuditLogUncheckedCreateWithoutUserInput> | AuditLogCreateWithoutUserInput[] | AuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutUserInput | AuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutUserInput | AuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AuditLogCreateManyUserInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutUserInput | AuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutUserInput | AuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
   }
 
   export type TodoUpdateManyWithoutUserNestedInput = {
@@ -19897,6 +21484,20 @@ export namespace Prisma {
     update?: TodoUpdateWithWhereUniqueWithoutUserInput | TodoUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TodoUpdateManyWithWhereWithoutUserInput | TodoUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: TodoScalarWhereInput | TodoScalarWhereInput[]
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AuditLogCreateWithoutUserInput, AuditLogUncheckedCreateWithoutUserInput> | AuditLogCreateWithoutUserInput[] | AuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutUserInput | AuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutUserInput | AuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AuditLogCreateManyUserInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutUserInput | AuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutUserInput | AuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
   }
 
   export type TodoUncheckedUpdateManyWithoutUserNestedInput = {
@@ -20005,6 +21606,54 @@ export namespace Prisma {
     delete?: EngineeringOrderWhereInput | boolean
     connect?: EngineeringOrderWhereUniqueInput
     update?: XOR<XOR<EngineeringOrderUpdateToOneWithWhereWithoutStepPlansInput, EngineeringOrderUpdateWithoutStepPlansInput>, EngineeringOrderUncheckedUpdateWithoutStepPlansInput>
+  }
+
+  export type OrderCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<OrderCreateWithoutAuditLogsInput, OrderUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutAuditLogsInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type EngineeringOrderCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<EngineeringOrderCreateWithoutAuditLogsInput, EngineeringOrderUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: EngineeringOrderCreateOrConnectWithoutAuditLogsInput
+    connect?: EngineeringOrderWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type OrderUpdateOneWithoutAuditLogsNestedInput = {
+    create?: XOR<OrderCreateWithoutAuditLogsInput, OrderUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutAuditLogsInput
+    upsert?: OrderUpsertWithoutAuditLogsInput
+    disconnect?: OrderWhereInput | boolean
+    delete?: OrderWhereInput | boolean
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutAuditLogsInput, OrderUpdateWithoutAuditLogsInput>, OrderUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type EngineeringOrderUpdateOneWithoutAuditLogsNestedInput = {
+    create?: XOR<EngineeringOrderCreateWithoutAuditLogsInput, EngineeringOrderUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: EngineeringOrderCreateOrConnectWithoutAuditLogsInput
+    upsert?: EngineeringOrderUpsertWithoutAuditLogsInput
+    disconnect?: EngineeringOrderWhereInput | boolean
+    delete?: EngineeringOrderWhereInput | boolean
+    connect?: EngineeringOrderWhereUniqueInput
+    update?: XOR<XOR<EngineeringOrderUpdateToOneWithWhereWithoutAuditLogsInput, EngineeringOrderUpdateWithoutAuditLogsInput>, EngineeringOrderUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type UserUpdateOneWithoutAuditLogsNestedInput = {
+    create?: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsInput
+    upsert?: UserUpsertWithoutAuditLogsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuditLogsInput, UserUpdateWithoutAuditLogsInput>, UserUncheckedUpdateWithoutAuditLogsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -20394,6 +22043,7 @@ export namespace Prisma {
     updatedAt?: string | null
     orderItems?: OrderItemCreateNestedManyWithoutOrderInput
     previousOrder?: OrderCreateNestedOneWithoutNextVersionsInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrderInput
     documents?: DocumentCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutOrderInput
@@ -20482,6 +22132,7 @@ export namespace Prisma {
     createdAt?: string | null
     updatedAt?: string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskUncheckedCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutOrderInput
@@ -20575,6 +22226,7 @@ export namespace Prisma {
     updatedAt?: string | null
     orderItems?: OrderItemCreateNestedManyWithoutOrderInput
     nextVersions?: OrderCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrderInput
     documents?: DocumentCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutOrderInput
@@ -20663,6 +22315,7 @@ export namespace Prisma {
     updatedAt?: string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     nextVersions?: OrderUncheckedCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskUncheckedCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutOrderInput
@@ -20675,6 +22328,36 @@ export namespace Prisma {
 
   export type OrderCreateManyPreviousOrderInputEnvelope = {
     data: OrderCreateManyPreviousOrderInput | OrderCreateManyPreviousOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AuditLogCreateWithoutOrderInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    engineeringOrder?: EngineeringOrderCreateNestedOneWithoutAuditLogsInput
+    user?: UserCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AuditLogUncheckedCreateWithoutOrderInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    engineeringOrderId?: string | null
+    userId?: string | null
+  }
+
+  export type AuditLogCreateOrConnectWithoutOrderInput = {
+    where: AuditLogWhereUniqueInput
+    create: XOR<AuditLogCreateWithoutOrderInput, AuditLogUncheckedCreateWithoutOrderInput>
+  }
+
+  export type AuditLogCreateManyOrderInputEnvelope = {
+    data: AuditLogCreateManyOrderInput | AuditLogCreateManyOrderInput[]
     skipDuplicates?: boolean
   }
 
@@ -20909,6 +22592,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUpdateManyWithoutOrderNestedInput
     previousOrder?: OrderUpdateOneWithoutNextVersionsNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrderNestedInput
     documents?: DocumentUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutOrderNestedInput
@@ -20997,6 +22681,7 @@ export namespace Prisma {
     createdAt?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUncheckedUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutOrderNestedInput
@@ -21103,6 +22788,36 @@ export namespace Prisma {
     reviewComments?: StringNullableFilter<"Order"> | string | null
     createdAt?: StringNullableFilter<"Order"> | string | null
     updatedAt?: StringNullableFilter<"Order"> | string | null
+  }
+
+  export type AuditLogUpsertWithWhereUniqueWithoutOrderInput = {
+    where: AuditLogWhereUniqueInput
+    update: XOR<AuditLogUpdateWithoutOrderInput, AuditLogUncheckedUpdateWithoutOrderInput>
+    create: XOR<AuditLogCreateWithoutOrderInput, AuditLogUncheckedCreateWithoutOrderInput>
+  }
+
+  export type AuditLogUpdateWithWhereUniqueWithoutOrderInput = {
+    where: AuditLogWhereUniqueInput
+    data: XOR<AuditLogUpdateWithoutOrderInput, AuditLogUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type AuditLogUpdateManyWithWhereWithoutOrderInput = {
+    where: AuditLogScalarWhereInput
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type AuditLogScalarWhereInput = {
+    AND?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+    OR?: AuditLogScalarWhereInput[]
+    NOT?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+    logId?: StringFilter<"AuditLog"> | string
+    time?: StringFilter<"AuditLog"> | string
+    operator?: StringFilter<"AuditLog"> | string
+    action?: StringFilter<"AuditLog"> | string
+    comment?: StringNullableFilter<"AuditLog"> | string | null
+    orderNumber?: StringNullableFilter<"AuditLog"> | string | null
+    engineeringOrderId?: StringNullableFilter<"AuditLog"> | string | null
+    userId?: StringNullableFilter<"AuditLog"> | string | null
   }
 
   export type DocumentUpsertWithWhereUniqueWithoutOrderInput = {
@@ -21463,6 +23178,7 @@ export namespace Prisma {
     updatedAt?: string | null
     previousOrder?: OrderCreateNestedOneWithoutNextVersionsInput
     nextVersions?: OrderCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrderInput
     documents?: DocumentCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutOrderInput
@@ -21551,6 +23267,7 @@ export namespace Prisma {
     createdAt?: string | null
     updatedAt?: string | null
     nextVersions?: OrderUncheckedCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskUncheckedCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutOrderInput
@@ -21702,6 +23419,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     previousOrder?: OrderUpdateOneWithoutNextVersionsNestedInput
     nextVersions?: OrderUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrderNestedInput
     documents?: DocumentUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutOrderNestedInput
@@ -21790,6 +23508,7 @@ export namespace Prisma {
     createdAt?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     nextVersions?: OrderUncheckedUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUncheckedUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutOrderNestedInput
@@ -21974,6 +23693,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AuditLogCreateWithoutEngineeringOrderInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    order?: OrderCreateNestedOneWithoutAuditLogsInput
+    user?: UserCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AuditLogUncheckedCreateWithoutEngineeringOrderInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    orderNumber?: string | null
+    userId?: string | null
+  }
+
+  export type AuditLogCreateOrConnectWithoutEngineeringOrderInput = {
+    where: AuditLogWhereUniqueInput
+    create: XOR<AuditLogCreateWithoutEngineeringOrderInput, AuditLogUncheckedCreateWithoutEngineeringOrderInput>
+  }
+
+  export type AuditLogCreateManyEngineeringOrderInputEnvelope = {
+    data: AuditLogCreateManyEngineeringOrderInput | AuditLogCreateManyEngineeringOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EngineeringOrderMaterialLineUpsertWithWhereUniqueWithoutEngineeringOrderInput = {
     where: EngineeringOrderMaterialLineWhereUniqueInput
     update: XOR<EngineeringOrderMaterialLineUpdateWithoutEngineeringOrderInput, EngineeringOrderMaterialLineUncheckedUpdateWithoutEngineeringOrderInput>
@@ -22022,6 +23771,22 @@ export namespace Prisma {
     data: XOR<DocumentUpdateManyMutationInput, DocumentUncheckedUpdateManyWithoutEngineeringOrderInput>
   }
 
+  export type AuditLogUpsertWithWhereUniqueWithoutEngineeringOrderInput = {
+    where: AuditLogWhereUniqueInput
+    update: XOR<AuditLogUpdateWithoutEngineeringOrderInput, AuditLogUncheckedUpdateWithoutEngineeringOrderInput>
+    create: XOR<AuditLogCreateWithoutEngineeringOrderInput, AuditLogUncheckedCreateWithoutEngineeringOrderInput>
+  }
+
+  export type AuditLogUpdateWithWhereUniqueWithoutEngineeringOrderInput = {
+    where: AuditLogWhereUniqueInput
+    data: XOR<AuditLogUpdateWithoutEngineeringOrderInput, AuditLogUncheckedUpdateWithoutEngineeringOrderInput>
+  }
+
+  export type AuditLogUpdateManyWithWhereWithoutEngineeringOrderInput = {
+    where: AuditLogScalarWhereInput
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyWithoutEngineeringOrderInput>
+  }
+
   export type EngineeringOrderCreateWithoutMaterialLinesInput = {
     engineeringOrderId?: string
     workId?: string | null
@@ -22068,6 +23833,7 @@ export namespace Prisma {
     updatedAt?: string | null
     stepPlans?: StepPlanCreateNestedManyWithoutEngineeringOrderInput
     documents?: DocumentCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderUncheckedCreateWithoutMaterialLinesInput = {
@@ -22116,6 +23882,7 @@ export namespace Prisma {
     updatedAt?: string | null
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutEngineeringOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderCreateOrConnectWithoutMaterialLinesInput = {
@@ -22227,6 +23994,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     stepPlans?: StepPlanUpdateManyWithoutEngineeringOrderNestedInput
     documents?: DocumentUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutEngineeringOrderNestedInput
   }
 
   export type EngineeringOrderUncheckedUpdateWithoutMaterialLinesInput = {
@@ -22275,6 +24043,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     stepPlans?: StepPlanUncheckedUpdateManyWithoutEngineeringOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutEngineeringOrderNestedInput
   }
 
   export type MaterialUpsertWithoutEngineeringLinesInput = {
@@ -22330,6 +24099,36 @@ export namespace Prisma {
     orderItems?: OrderItemUncheckedUpdateManyWithoutMaterialNestedInput
   }
 
+  export type AuditLogCreateWithoutUserInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    order?: OrderCreateNestedOneWithoutAuditLogsInput
+    engineeringOrder?: EngineeringOrderCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AuditLogUncheckedCreateWithoutUserInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    orderNumber?: string | null
+    engineeringOrderId?: string | null
+  }
+
+  export type AuditLogCreateOrConnectWithoutUserInput = {
+    where: AuditLogWhereUniqueInput
+    create: XOR<AuditLogCreateWithoutUserInput, AuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type AuditLogCreateManyUserInputEnvelope = {
+    data: AuditLogCreateManyUserInput | AuditLogCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TodoCreateWithoutUserInput = {
     todoId?: string
     title: string
@@ -22366,6 +24165,22 @@ export namespace Prisma {
   export type TodoCreateManyUserInputEnvelope = {
     data: TodoCreateManyUserInput | TodoCreateManyUserInput[]
     skipDuplicates?: boolean
+  }
+
+  export type AuditLogUpsertWithWhereUniqueWithoutUserInput = {
+    where: AuditLogWhereUniqueInput
+    update: XOR<AuditLogUpdateWithoutUserInput, AuditLogUncheckedUpdateWithoutUserInput>
+    create: XOR<AuditLogCreateWithoutUserInput, AuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type AuditLogUpdateWithWhereUniqueWithoutUserInput = {
+    where: AuditLogWhereUniqueInput
+    data: XOR<AuditLogUpdateWithoutUserInput, AuditLogUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AuditLogUpdateManyWithWhereWithoutUserInput = {
+    where: AuditLogScalarWhereInput
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyWithoutUserInput>
   }
 
   export type TodoUpsertWithWhereUniqueWithoutUserInput = {
@@ -22486,6 +24301,7 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutOrderInput
     previousOrder?: OrderCreateNestedOneWithoutNextVersionsInput
     nextVersions?: OrderCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutOrderInput
   }
@@ -22574,6 +24390,7 @@ export namespace Prisma {
     updatedAt?: string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     nextVersions?: OrderUncheckedCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskUncheckedCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutOrderInput
   }
@@ -22629,6 +24446,7 @@ export namespace Prisma {
     updatedAt?: string | null
     materialLines?: EngineeringOrderMaterialLineCreateNestedManyWithoutEngineeringOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderUncheckedCreateWithoutDocumentsInput = {
@@ -22677,6 +24495,7 @@ export namespace Prisma {
     updatedAt?: string | null
     materialLines?: EngineeringOrderMaterialLineUncheckedCreateNestedManyWithoutEngineeringOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderCreateOrConnectWithoutDocumentsInput = {
@@ -22779,6 +24598,7 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutOrderNestedInput
     previousOrder?: OrderUpdateOneWithoutNextVersionsNestedInput
     nextVersions?: OrderUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutOrderNestedInput
   }
@@ -22867,6 +24687,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     nextVersions?: OrderUncheckedUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUncheckedUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutOrderNestedInput
   }
@@ -22928,6 +24749,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     materialLines?: EngineeringOrderMaterialLineUpdateManyWithoutEngineeringOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutEngineeringOrderNestedInput
   }
 
   export type EngineeringOrderUncheckedUpdateWithoutDocumentsInput = {
@@ -22976,6 +24798,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     materialLines?: EngineeringOrderMaterialLineUncheckedUpdateManyWithoutEngineeringOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutEngineeringOrderNestedInput
   }
 
   export type OrderCreateWithoutReviewTasksInput = {
@@ -23062,6 +24885,7 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutOrderInput
     previousOrder?: OrderCreateNestedOneWithoutNextVersionsInput
     nextVersions?: OrderCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrderInput
     documents?: DocumentCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanCreateNestedManyWithoutOrderInput
   }
@@ -23150,6 +24974,7 @@ export namespace Prisma {
     updatedAt?: string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     nextVersions?: OrderUncheckedCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutOrderInput
     stepPlans?: StepPlanUncheckedCreateNestedManyWithoutOrderInput
   }
@@ -23254,6 +25079,7 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutOrderNestedInput
     previousOrder?: OrderUpdateOneWithoutNextVersionsNestedInput
     nextVersions?: OrderUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrderNestedInput
     documents?: DocumentUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutOrderNestedInput
   }
@@ -23342,6 +25168,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     nextVersions?: OrderUncheckedUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutOrderNestedInput
   }
@@ -23356,6 +25183,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: string | null
     updatedAt?: string | null
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTodosInput = {
@@ -23368,6 +25196,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: string | null
     updatedAt?: string | null
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTodosInput = {
@@ -23396,6 +25225,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTodosInput = {
@@ -23408,6 +25238,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderCreateWithoutStepPlansInput = {
@@ -23494,6 +25325,7 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutOrderInput
     previousOrder?: OrderCreateNestedOneWithoutNextVersionsInput
     nextVersions?: OrderCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrderInput
     documents?: DocumentCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskCreateNestedManyWithoutOrderInput
   }
@@ -23582,6 +25414,7 @@ export namespace Prisma {
     updatedAt?: string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     nextVersions?: OrderUncheckedCreateNestedManyWithoutPreviousOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutOrderInput
     reviewTasks?: ReviewTaskUncheckedCreateNestedManyWithoutOrderInput
   }
@@ -23637,6 +25470,7 @@ export namespace Prisma {
     updatedAt?: string | null
     materialLines?: EngineeringOrderMaterialLineCreateNestedManyWithoutEngineeringOrderInput
     documents?: DocumentCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderUncheckedCreateWithoutStepPlansInput = {
@@ -23685,6 +25519,7 @@ export namespace Prisma {
     updatedAt?: string | null
     materialLines?: EngineeringOrderMaterialLineUncheckedCreateNestedManyWithoutEngineeringOrderInput
     documents?: DocumentUncheckedCreateNestedManyWithoutEngineeringOrderInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutEngineeringOrderInput
   }
 
   export type EngineeringOrderCreateOrConnectWithoutStepPlansInput = {
@@ -23787,6 +25622,7 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutOrderNestedInput
     previousOrder?: OrderUpdateOneWithoutNextVersionsNestedInput
     nextVersions?: OrderUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrderNestedInput
     documents?: DocumentUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUpdateManyWithoutOrderNestedInput
   }
@@ -23875,6 +25711,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     nextVersions?: OrderUncheckedUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUncheckedUpdateManyWithoutOrderNestedInput
   }
@@ -23936,6 +25773,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     materialLines?: EngineeringOrderMaterialLineUpdateManyWithoutEngineeringOrderNestedInput
     documents?: DocumentUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutEngineeringOrderNestedInput
   }
 
   export type EngineeringOrderUncheckedUpdateWithoutStepPlansInput = {
@@ -23984,6 +25822,659 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     materialLines?: EngineeringOrderMaterialLineUncheckedUpdateManyWithoutEngineeringOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+  }
+
+  export type OrderCreateWithoutAuditLogsInput = {
+    orderNumber: string
+    waixiaoFlag?: boolean | null
+    cpsiaYaoqiu?: boolean | null
+    cpcQueRen?: boolean | null
+    dingZhiBeiZhu?: string | null
+    orderVer?: string | null
+    orderUnique?: string | null
+    sales?: string | null
+    salesDate?: string | null
+    audit?: string | null
+    auditDate?: string | null
+    xiaZiliaodaiRiqiRequired?: string | null
+    xiaZiliaodaiRiqiPromise?: string | null
+    yinzhangRiqiRequired?: string | null
+    yinzhangRiqiPromise?: string | null
+    zhepaiRiqiRequired?: string | null
+    zhepaiRiqiPromise?: string | null
+    chuyangRiqiRequired?: string | null
+    chuyangRiqiPromise?: string | null
+    chuHuoRiqiRequired?: string | null
+    chuHuoRiqiPromise?: string | null
+    customer?: string | null
+    productName?: string | null
+    customerPO?: string | null
+    baoJiaDanHao?: string | null
+    jiuBianMa?: string | null
+    isbn?: string | null
+    xiLieDanMing?: string | null
+    qiTaShiBie?: string | null
+    chanPinDaLei?: string | null
+    ziLeiXing?: string | null
+    zhuangDingFangShi?: string | null
+    yongTu?: string | null
+    fscType?: string | null
+    fenBanShuoMing?: string | null
+    genSeZhiShi?: string | null
+    keLaiXinXi?: string | null
+    baoLiuQianSe?: string | null
+    dingDanShuLiang?: number | null
+    chuYangShuLiang?: number | null
+    chuYangShuoMing?: number | null
+    chaoBiLiShuLiang?: number | null
+    teShuLiuYangZhang?: number | null
+    beiPinShuLiang?: number | null
+    teShuLiuShuYang?: number | null
+    zongShuLiang?: number | null
+    chuHuoShuLiang?: number | null
+    guigeGaoMm?: number | null
+    guigeKuanMm?: number | null
+    guigeHouMm?: number | null
+    fuLiaoShuoMing?: string | null
+    chanPinMingXiTeBieShuoMing?: string | null
+    fenBanShuoMing2?: string | null
+    wuLiaoShuoMing?: string | null
+    yinShuaGenSeYaoQiu?: string | null
+    zhuangDingShouGongYaoQiu?: string | null
+    qiTa?: string | null
+    zhiLiangYaoQiu?: string | null
+    keHuFanKui?: string | null
+    teShuYaoQiu?: string | null
+    kongZhiFangFa?: string | null
+    dingDanTeBieShuoMing?: string | null
+    yangPinPingShenXinXi?: string | null
+    dingDanPingShenXinXi?: string | null
+    yeWuDaiBiaoFenJi?: string | null
+    shenHeRen?: string | null
+    daYinRen?: string | null
+    yeWuRiqi?: string | null
+    shenHeRiqi?: string | null
+    daYinRiqi?: string | null
+    versionNumber?: number
+    isLatestVersion?: boolean
+    versionTag?: string | null
+    status?: $Enums.OrderStatus
+    submittedAt?: string | null
+    reviewedAt?: string | null
+    reviewedBy?: string | null
+    reviewComments?: string | null
+    createdAt?: string | null
+    updatedAt?: string | null
+    orderItems?: OrderItemCreateNestedManyWithoutOrderInput
+    previousOrder?: OrderCreateNestedOneWithoutNextVersionsInput
+    nextVersions?: OrderCreateNestedManyWithoutPreviousOrderInput
+    documents?: DocumentCreateNestedManyWithoutOrderInput
+    reviewTasks?: ReviewTaskCreateNestedManyWithoutOrderInput
+    stepPlans?: StepPlanCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutAuditLogsInput = {
+    orderNumber: string
+    waixiaoFlag?: boolean | null
+    cpsiaYaoqiu?: boolean | null
+    cpcQueRen?: boolean | null
+    dingZhiBeiZhu?: string | null
+    orderVer?: string | null
+    orderUnique?: string | null
+    sales?: string | null
+    salesDate?: string | null
+    audit?: string | null
+    auditDate?: string | null
+    xiaZiliaodaiRiqiRequired?: string | null
+    xiaZiliaodaiRiqiPromise?: string | null
+    yinzhangRiqiRequired?: string | null
+    yinzhangRiqiPromise?: string | null
+    zhepaiRiqiRequired?: string | null
+    zhepaiRiqiPromise?: string | null
+    chuyangRiqiRequired?: string | null
+    chuyangRiqiPromise?: string | null
+    chuHuoRiqiRequired?: string | null
+    chuHuoRiqiPromise?: string | null
+    customer?: string | null
+    productName?: string | null
+    customerPO?: string | null
+    baoJiaDanHao?: string | null
+    jiuBianMa?: string | null
+    isbn?: string | null
+    xiLieDanMing?: string | null
+    qiTaShiBie?: string | null
+    chanPinDaLei?: string | null
+    ziLeiXing?: string | null
+    zhuangDingFangShi?: string | null
+    yongTu?: string | null
+    fscType?: string | null
+    fenBanShuoMing?: string | null
+    genSeZhiShi?: string | null
+    keLaiXinXi?: string | null
+    baoLiuQianSe?: string | null
+    dingDanShuLiang?: number | null
+    chuYangShuLiang?: number | null
+    chuYangShuoMing?: number | null
+    chaoBiLiShuLiang?: number | null
+    teShuLiuYangZhang?: number | null
+    beiPinShuLiang?: number | null
+    teShuLiuShuYang?: number | null
+    zongShuLiang?: number | null
+    chuHuoShuLiang?: number | null
+    guigeGaoMm?: number | null
+    guigeKuanMm?: number | null
+    guigeHouMm?: number | null
+    fuLiaoShuoMing?: string | null
+    chanPinMingXiTeBieShuoMing?: string | null
+    fenBanShuoMing2?: string | null
+    wuLiaoShuoMing?: string | null
+    yinShuaGenSeYaoQiu?: string | null
+    zhuangDingShouGongYaoQiu?: string | null
+    qiTa?: string | null
+    zhiLiangYaoQiu?: string | null
+    keHuFanKui?: string | null
+    teShuYaoQiu?: string | null
+    kongZhiFangFa?: string | null
+    dingDanTeBieShuoMing?: string | null
+    yangPinPingShenXinXi?: string | null
+    dingDanPingShenXinXi?: string | null
+    yeWuDaiBiaoFenJi?: string | null
+    shenHeRen?: string | null
+    daYinRen?: string | null
+    yeWuRiqi?: string | null
+    shenHeRiqi?: string | null
+    daYinRiqi?: string | null
+    versionNumber?: number
+    previousOrderNumber?: string | null
+    isLatestVersion?: boolean
+    versionTag?: string | null
+    status?: $Enums.OrderStatus
+    submittedAt?: string | null
+    reviewedAt?: string | null
+    reviewedBy?: string | null
+    reviewComments?: string | null
+    createdAt?: string | null
+    updatedAt?: string | null
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    nextVersions?: OrderUncheckedCreateNestedManyWithoutPreviousOrderInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutOrderInput
+    reviewTasks?: ReviewTaskUncheckedCreateNestedManyWithoutOrderInput
+    stepPlans?: StepPlanUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutAuditLogsInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutAuditLogsInput, OrderUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type EngineeringOrderCreateWithoutAuditLogsInput = {
+    engineeringOrderId?: string
+    workId?: string | null
+    workVer?: string | null
+    workUnique?: string | null
+    workClerk?: string | null
+    workAudit?: string | null
+    clerkDate?: string | null
+    auditDate?: string | null
+    gongSiMingCheng?: string | null
+    gongChengDanMingCheng?: string | null
+    gongDanLeiXing?: string | null
+    caiLiao?: string | null
+    chanPinLeiXing?: string | null
+    zhiDanShiJian?: string | null
+    dingDanXuHao?: number | null
+    keHu?: string | null
+    po?: string | null
+    chengPinMingCheng?: string | null
+    chanPinGuiGe?: string | null
+    dingDanShuLiang?: number | null
+    chuYangShu?: number | null
+    chaoBiLi?: number | null
+    benChangFangSun?: number | null
+    chuYangRiqi?: string | null
+    chuHuoRiqi?: string | null
+    chanPinYaoQiu?: string | null
+    zhiDan?: string | null
+    shenHe?: string | null
+    benChangNeiBuGongXu?: string | null
+    appendix?: string | null
+    renLiRequirement?: number | null
+    yuJiGongQi?: string | null
+    kaiShiShiJian?: string | null
+    jieShuShiJian?: string | null
+    shiFouWanGong?: boolean
+    wanChengJinDu?: number | null
+    reviewStatus?: $Enums.ReviewResult
+    submitted_at?: string | null
+    reviewedBy?: string | null
+    reviewedAt?: string | null
+    reviewComments?: string | null
+    createdAt?: string | null
+    updatedAt?: string | null
+    materialLines?: EngineeringOrderMaterialLineCreateNestedManyWithoutEngineeringOrderInput
+    stepPlans?: StepPlanCreateNestedManyWithoutEngineeringOrderInput
+    documents?: DocumentCreateNestedManyWithoutEngineeringOrderInput
+  }
+
+  export type EngineeringOrderUncheckedCreateWithoutAuditLogsInput = {
+    engineeringOrderId?: string
+    workId?: string | null
+    workVer?: string | null
+    workUnique?: string | null
+    workClerk?: string | null
+    workAudit?: string | null
+    clerkDate?: string | null
+    auditDate?: string | null
+    gongSiMingCheng?: string | null
+    gongChengDanMingCheng?: string | null
+    gongDanLeiXing?: string | null
+    caiLiao?: string | null
+    chanPinLeiXing?: string | null
+    zhiDanShiJian?: string | null
+    dingDanXuHao?: number | null
+    keHu?: string | null
+    po?: string | null
+    chengPinMingCheng?: string | null
+    chanPinGuiGe?: string | null
+    dingDanShuLiang?: number | null
+    chuYangShu?: number | null
+    chaoBiLi?: number | null
+    benChangFangSun?: number | null
+    chuYangRiqi?: string | null
+    chuHuoRiqi?: string | null
+    chanPinYaoQiu?: string | null
+    zhiDan?: string | null
+    shenHe?: string | null
+    benChangNeiBuGongXu?: string | null
+    appendix?: string | null
+    renLiRequirement?: number | null
+    yuJiGongQi?: string | null
+    kaiShiShiJian?: string | null
+    jieShuShiJian?: string | null
+    shiFouWanGong?: boolean
+    wanChengJinDu?: number | null
+    reviewStatus?: $Enums.ReviewResult
+    submitted_at?: string | null
+    reviewedBy?: string | null
+    reviewedAt?: string | null
+    reviewComments?: string | null
+    createdAt?: string | null
+    updatedAt?: string | null
+    materialLines?: EngineeringOrderMaterialLineUncheckedCreateNestedManyWithoutEngineeringOrderInput
+    stepPlans?: StepPlanUncheckedCreateNestedManyWithoutEngineeringOrderInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutEngineeringOrderInput
+  }
+
+  export type EngineeringOrderCreateOrConnectWithoutAuditLogsInput = {
+    where: EngineeringOrderWhereUniqueInput
+    create: XOR<EngineeringOrderCreateWithoutAuditLogsInput, EngineeringOrderUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type UserCreateWithoutAuditLogsInput = {
+    userId?: string
+    username: string
+    email: string
+    passwordHash: string
+    fullName?: string | null
+    role?: $Enums.UserRole
+    isActive?: boolean
+    createdAt?: string | null
+    updatedAt?: string | null
+    todos?: TodoCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAuditLogsInput = {
+    userId?: string
+    username: string
+    email: string
+    passwordHash: string
+    fullName?: string | null
+    role?: $Enums.UserRole
+    isActive?: boolean
+    createdAt?: string | null
+    updatedAt?: string | null
+    todos?: TodoUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAuditLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type OrderUpsertWithoutAuditLogsInput = {
+    update: XOR<OrderUpdateWithoutAuditLogsInput, OrderUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<OrderCreateWithoutAuditLogsInput, OrderUncheckedCreateWithoutAuditLogsInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutAuditLogsInput, OrderUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type OrderUpdateWithoutAuditLogsInput = {
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    waixiaoFlag?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    cpsiaYaoqiu?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    cpcQueRen?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    dingZhiBeiZhu?: NullableStringFieldUpdateOperationsInput | string | null
+    orderVer?: NullableStringFieldUpdateOperationsInput | string | null
+    orderUnique?: NullableStringFieldUpdateOperationsInput | string | null
+    sales?: NullableStringFieldUpdateOperationsInput | string | null
+    salesDate?: NullableStringFieldUpdateOperationsInput | string | null
+    audit?: NullableStringFieldUpdateOperationsInput | string | null
+    auditDate?: NullableStringFieldUpdateOperationsInput | string | null
+    xiaZiliaodaiRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    xiaZiliaodaiRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    yinzhangRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    yinzhangRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    zhepaiRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    zhepaiRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    chuyangRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    chuyangRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    chuHuoRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    chuHuoRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    customer?: NullableStringFieldUpdateOperationsInput | string | null
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerPO?: NullableStringFieldUpdateOperationsInput | string | null
+    baoJiaDanHao?: NullableStringFieldUpdateOperationsInput | string | null
+    jiuBianMa?: NullableStringFieldUpdateOperationsInput | string | null
+    isbn?: NullableStringFieldUpdateOperationsInput | string | null
+    xiLieDanMing?: NullableStringFieldUpdateOperationsInput | string | null
+    qiTaShiBie?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinDaLei?: NullableStringFieldUpdateOperationsInput | string | null
+    ziLeiXing?: NullableStringFieldUpdateOperationsInput | string | null
+    zhuangDingFangShi?: NullableStringFieldUpdateOperationsInput | string | null
+    yongTu?: NullableStringFieldUpdateOperationsInput | string | null
+    fscType?: NullableStringFieldUpdateOperationsInput | string | null
+    fenBanShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    genSeZhiShi?: NullableStringFieldUpdateOperationsInput | string | null
+    keLaiXinXi?: NullableStringFieldUpdateOperationsInput | string | null
+    baoLiuQianSe?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuYangShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuYangShuoMing?: NullableIntFieldUpdateOperationsInput | number | null
+    chaoBiLiShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    teShuLiuYangZhang?: NullableIntFieldUpdateOperationsInput | number | null
+    beiPinShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    teShuLiuShuYang?: NullableIntFieldUpdateOperationsInput | number | null
+    zongShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuHuoShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    guigeGaoMm?: NullableFloatFieldUpdateOperationsInput | number | null
+    guigeKuanMm?: NullableFloatFieldUpdateOperationsInput | number | null
+    guigeHouMm?: NullableFloatFieldUpdateOperationsInput | number | null
+    fuLiaoShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinMingXiTeBieShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    fenBanShuoMing2?: NullableStringFieldUpdateOperationsInput | string | null
+    wuLiaoShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    yinShuaGenSeYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    zhuangDingShouGongYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    qiTa?: NullableStringFieldUpdateOperationsInput | string | null
+    zhiLiangYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    keHuFanKui?: NullableStringFieldUpdateOperationsInput | string | null
+    teShuYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    kongZhiFangFa?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanTeBieShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    yangPinPingShenXinXi?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanPingShenXinXi?: NullableStringFieldUpdateOperationsInput | string | null
+    yeWuDaiBiaoFenJi?: NullableStringFieldUpdateOperationsInput | string | null
+    shenHeRen?: NullableStringFieldUpdateOperationsInput | string | null
+    daYinRen?: NullableStringFieldUpdateOperationsInput | string | null
+    yeWuRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    shenHeRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    daYinRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    versionNumber?: IntFieldUpdateOperationsInput | number
+    isLatestVersion?: BoolFieldUpdateOperationsInput | boolean
+    versionTag?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    submittedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewComments?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    orderItems?: OrderItemUpdateManyWithoutOrderNestedInput
+    previousOrder?: OrderUpdateOneWithoutNextVersionsNestedInput
+    nextVersions?: OrderUpdateManyWithoutPreviousOrderNestedInput
+    documents?: DocumentUpdateManyWithoutOrderNestedInput
+    reviewTasks?: ReviewTaskUpdateManyWithoutOrderNestedInput
+    stepPlans?: StepPlanUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutAuditLogsInput = {
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    waixiaoFlag?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    cpsiaYaoqiu?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    cpcQueRen?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    dingZhiBeiZhu?: NullableStringFieldUpdateOperationsInput | string | null
+    orderVer?: NullableStringFieldUpdateOperationsInput | string | null
+    orderUnique?: NullableStringFieldUpdateOperationsInput | string | null
+    sales?: NullableStringFieldUpdateOperationsInput | string | null
+    salesDate?: NullableStringFieldUpdateOperationsInput | string | null
+    audit?: NullableStringFieldUpdateOperationsInput | string | null
+    auditDate?: NullableStringFieldUpdateOperationsInput | string | null
+    xiaZiliaodaiRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    xiaZiliaodaiRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    yinzhangRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    yinzhangRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    zhepaiRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    zhepaiRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    chuyangRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    chuyangRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    chuHuoRiqiRequired?: NullableStringFieldUpdateOperationsInput | string | null
+    chuHuoRiqiPromise?: NullableStringFieldUpdateOperationsInput | string | null
+    customer?: NullableStringFieldUpdateOperationsInput | string | null
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    customerPO?: NullableStringFieldUpdateOperationsInput | string | null
+    baoJiaDanHao?: NullableStringFieldUpdateOperationsInput | string | null
+    jiuBianMa?: NullableStringFieldUpdateOperationsInput | string | null
+    isbn?: NullableStringFieldUpdateOperationsInput | string | null
+    xiLieDanMing?: NullableStringFieldUpdateOperationsInput | string | null
+    qiTaShiBie?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinDaLei?: NullableStringFieldUpdateOperationsInput | string | null
+    ziLeiXing?: NullableStringFieldUpdateOperationsInput | string | null
+    zhuangDingFangShi?: NullableStringFieldUpdateOperationsInput | string | null
+    yongTu?: NullableStringFieldUpdateOperationsInput | string | null
+    fscType?: NullableStringFieldUpdateOperationsInput | string | null
+    fenBanShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    genSeZhiShi?: NullableStringFieldUpdateOperationsInput | string | null
+    keLaiXinXi?: NullableStringFieldUpdateOperationsInput | string | null
+    baoLiuQianSe?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuYangShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuYangShuoMing?: NullableIntFieldUpdateOperationsInput | number | null
+    chaoBiLiShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    teShuLiuYangZhang?: NullableIntFieldUpdateOperationsInput | number | null
+    beiPinShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    teShuLiuShuYang?: NullableIntFieldUpdateOperationsInput | number | null
+    zongShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuHuoShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    guigeGaoMm?: NullableFloatFieldUpdateOperationsInput | number | null
+    guigeKuanMm?: NullableFloatFieldUpdateOperationsInput | number | null
+    guigeHouMm?: NullableFloatFieldUpdateOperationsInput | number | null
+    fuLiaoShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinMingXiTeBieShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    fenBanShuoMing2?: NullableStringFieldUpdateOperationsInput | string | null
+    wuLiaoShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    yinShuaGenSeYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    zhuangDingShouGongYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    qiTa?: NullableStringFieldUpdateOperationsInput | string | null
+    zhiLiangYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    keHuFanKui?: NullableStringFieldUpdateOperationsInput | string | null
+    teShuYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    kongZhiFangFa?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanTeBieShuoMing?: NullableStringFieldUpdateOperationsInput | string | null
+    yangPinPingShenXinXi?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanPingShenXinXi?: NullableStringFieldUpdateOperationsInput | string | null
+    yeWuDaiBiaoFenJi?: NullableStringFieldUpdateOperationsInput | string | null
+    shenHeRen?: NullableStringFieldUpdateOperationsInput | string | null
+    daYinRen?: NullableStringFieldUpdateOperationsInput | string | null
+    yeWuRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    shenHeRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    daYinRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    versionNumber?: IntFieldUpdateOperationsInput | number
+    previousOrderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    isLatestVersion?: BoolFieldUpdateOperationsInput | boolean
+    versionTag?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    submittedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewComments?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    orderItems?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    nextVersions?: OrderUncheckedUpdateManyWithoutPreviousOrderNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutOrderNestedInput
+    reviewTasks?: ReviewTaskUncheckedUpdateManyWithoutOrderNestedInput
+    stepPlans?: StepPlanUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type EngineeringOrderUpsertWithoutAuditLogsInput = {
+    update: XOR<EngineeringOrderUpdateWithoutAuditLogsInput, EngineeringOrderUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<EngineeringOrderCreateWithoutAuditLogsInput, EngineeringOrderUncheckedCreateWithoutAuditLogsInput>
+    where?: EngineeringOrderWhereInput
+  }
+
+  export type EngineeringOrderUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: EngineeringOrderWhereInput
+    data: XOR<EngineeringOrderUpdateWithoutAuditLogsInput, EngineeringOrderUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type EngineeringOrderUpdateWithoutAuditLogsInput = {
+    engineeringOrderId?: StringFieldUpdateOperationsInput | string
+    workId?: NullableStringFieldUpdateOperationsInput | string | null
+    workVer?: NullableStringFieldUpdateOperationsInput | string | null
+    workUnique?: NullableStringFieldUpdateOperationsInput | string | null
+    workClerk?: NullableStringFieldUpdateOperationsInput | string | null
+    workAudit?: NullableStringFieldUpdateOperationsInput | string | null
+    clerkDate?: NullableStringFieldUpdateOperationsInput | string | null
+    auditDate?: NullableStringFieldUpdateOperationsInput | string | null
+    gongSiMingCheng?: NullableStringFieldUpdateOperationsInput | string | null
+    gongChengDanMingCheng?: NullableStringFieldUpdateOperationsInput | string | null
+    gongDanLeiXing?: NullableStringFieldUpdateOperationsInput | string | null
+    caiLiao?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinLeiXing?: NullableStringFieldUpdateOperationsInput | string | null
+    zhiDanShiJian?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanXuHao?: NullableIntFieldUpdateOperationsInput | number | null
+    keHu?: NullableStringFieldUpdateOperationsInput | string | null
+    po?: NullableStringFieldUpdateOperationsInput | string | null
+    chengPinMingCheng?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinGuiGe?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuYangShu?: NullableIntFieldUpdateOperationsInput | number | null
+    chaoBiLi?: NullableIntFieldUpdateOperationsInput | number | null
+    benChangFangSun?: NullableFloatFieldUpdateOperationsInput | number | null
+    chuYangRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    chuHuoRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    zhiDan?: NullableStringFieldUpdateOperationsInput | string | null
+    shenHe?: NullableStringFieldUpdateOperationsInput | string | null
+    benChangNeiBuGongXu?: NullableStringFieldUpdateOperationsInput | string | null
+    appendix?: NullableStringFieldUpdateOperationsInput | string | null
+    renLiRequirement?: NullableIntFieldUpdateOperationsInput | number | null
+    yuJiGongQi?: NullableStringFieldUpdateOperationsInput | string | null
+    kaiShiShiJian?: NullableStringFieldUpdateOperationsInput | string | null
+    jieShuShiJian?: NullableStringFieldUpdateOperationsInput | string | null
+    shiFouWanGong?: BoolFieldUpdateOperationsInput | boolean
+    wanChengJinDu?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewStatus?: EnumReviewResultFieldUpdateOperationsInput | $Enums.ReviewResult
+    submitted_at?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewComments?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    materialLines?: EngineeringOrderMaterialLineUpdateManyWithoutEngineeringOrderNestedInput
+    stepPlans?: StepPlanUpdateManyWithoutEngineeringOrderNestedInput
+    documents?: DocumentUpdateManyWithoutEngineeringOrderNestedInput
+  }
+
+  export type EngineeringOrderUncheckedUpdateWithoutAuditLogsInput = {
+    engineeringOrderId?: StringFieldUpdateOperationsInput | string
+    workId?: NullableStringFieldUpdateOperationsInput | string | null
+    workVer?: NullableStringFieldUpdateOperationsInput | string | null
+    workUnique?: NullableStringFieldUpdateOperationsInput | string | null
+    workClerk?: NullableStringFieldUpdateOperationsInput | string | null
+    workAudit?: NullableStringFieldUpdateOperationsInput | string | null
+    clerkDate?: NullableStringFieldUpdateOperationsInput | string | null
+    auditDate?: NullableStringFieldUpdateOperationsInput | string | null
+    gongSiMingCheng?: NullableStringFieldUpdateOperationsInput | string | null
+    gongChengDanMingCheng?: NullableStringFieldUpdateOperationsInput | string | null
+    gongDanLeiXing?: NullableStringFieldUpdateOperationsInput | string | null
+    caiLiao?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinLeiXing?: NullableStringFieldUpdateOperationsInput | string | null
+    zhiDanShiJian?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanXuHao?: NullableIntFieldUpdateOperationsInput | number | null
+    keHu?: NullableStringFieldUpdateOperationsInput | string | null
+    po?: NullableStringFieldUpdateOperationsInput | string | null
+    chengPinMingCheng?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinGuiGe?: NullableStringFieldUpdateOperationsInput | string | null
+    dingDanShuLiang?: NullableIntFieldUpdateOperationsInput | number | null
+    chuYangShu?: NullableIntFieldUpdateOperationsInput | number | null
+    chaoBiLi?: NullableIntFieldUpdateOperationsInput | number | null
+    benChangFangSun?: NullableFloatFieldUpdateOperationsInput | number | null
+    chuYangRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    chuHuoRiqi?: NullableStringFieldUpdateOperationsInput | string | null
+    chanPinYaoQiu?: NullableStringFieldUpdateOperationsInput | string | null
+    zhiDan?: NullableStringFieldUpdateOperationsInput | string | null
+    shenHe?: NullableStringFieldUpdateOperationsInput | string | null
+    benChangNeiBuGongXu?: NullableStringFieldUpdateOperationsInput | string | null
+    appendix?: NullableStringFieldUpdateOperationsInput | string | null
+    renLiRequirement?: NullableIntFieldUpdateOperationsInput | number | null
+    yuJiGongQi?: NullableStringFieldUpdateOperationsInput | string | null
+    kaiShiShiJian?: NullableStringFieldUpdateOperationsInput | string | null
+    jieShuShiJian?: NullableStringFieldUpdateOperationsInput | string | null
+    shiFouWanGong?: BoolFieldUpdateOperationsInput | boolean
+    wanChengJinDu?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewStatus?: EnumReviewResultFieldUpdateOperationsInput | $Enums.ReviewResult
+    submitted_at?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewComments?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    materialLines?: EngineeringOrderMaterialLineUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+    stepPlans?: StepPlanUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutEngineeringOrderNestedInput
+  }
+
+  export type UserUpsertWithoutAuditLogsInput = {
+    update: XOR<UserUpdateWithoutAuditLogsInput, UserUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAuditLogsInput, UserUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type UserUpdateWithoutAuditLogsInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    todos?: TodoUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAuditLogsInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    todos?: TodoUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderItemCreateManyOrderInput = {
@@ -24088,6 +26579,16 @@ export namespace Prisma {
     reviewComments?: string | null
     createdAt?: string | null
     updatedAt?: string | null
+  }
+
+  export type AuditLogCreateManyOrderInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    engineeringOrderId?: string | null
+    userId?: string | null
   }
 
   export type DocumentCreateManyOrderInput = {
@@ -24269,6 +26770,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUpdateManyWithoutOrderNestedInput
     nextVersions?: OrderUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrderNestedInput
     documents?: DocumentUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUpdateManyWithoutOrderNestedInput
@@ -24357,6 +26859,7 @@ export namespace Prisma {
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     nextVersions?: OrderUncheckedUpdateManyWithoutPreviousOrderNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrderNestedInput
     documents?: DocumentUncheckedUpdateManyWithoutOrderNestedInput
     reviewTasks?: ReviewTaskUncheckedUpdateManyWithoutOrderNestedInput
     stepPlans?: StepPlanUncheckedUpdateManyWithoutOrderNestedInput
@@ -24443,6 +26946,36 @@ export namespace Prisma {
     reviewComments?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AuditLogUpdateWithoutOrderInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    engineeringOrder?: EngineeringOrderUpdateOneWithoutAuditLogsNestedInput
+    user?: UserUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AuditLogUncheckedUpdateWithoutOrderInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    engineeringOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutOrderInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    engineeringOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type DocumentUpdateWithoutOrderInput = {
@@ -24788,6 +27321,16 @@ export namespace Prisma {
     uploadedAt?: string | null
   }
 
+  export type AuditLogCreateManyEngineeringOrderInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    orderNumber?: string | null
+    userId?: string | null
+  }
+
   export type EngineeringOrderMaterialLineUpdateWithoutEngineeringOrderInput = {
     lineId?: StringFieldUpdateOperationsInput | string
     lineNo?: IntFieldUpdateOperationsInput | number
@@ -24932,6 +27475,46 @@ export namespace Prisma {
     uploadedAt?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type AuditLogUpdateWithoutEngineeringOrderInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: OrderUpdateOneWithoutAuditLogsNestedInput
+    user?: UserUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AuditLogUncheckedUpdateWithoutEngineeringOrderInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutEngineeringOrderInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AuditLogCreateManyUserInput = {
+    logId?: string
+    time: string
+    operator: string
+    action: string
+    comment?: string | null
+    orderNumber?: string | null
+    engineeringOrderId?: string | null
+  }
+
   export type TodoCreateManyUserInput = {
     todoId?: string
     title: string
@@ -24944,6 +27527,36 @@ export namespace Prisma {
     entityId?: string | null
     createdAt?: string | null
     updatedAt?: string | null
+  }
+
+  export type AuditLogUpdateWithoutUserInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: OrderUpdateOneWithoutAuditLogsNestedInput
+    engineeringOrder?: EngineeringOrderUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AuditLogUncheckedUpdateWithoutUserInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    engineeringOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutUserInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    operator?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    engineeringOrderId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TodoUpdateWithoutUserInput = {
